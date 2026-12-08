@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moncherie Snacks Shop</title>
+  <meta name="description" content="A cosy Hong Kong snack shop game. Make milk tea, cook curry fish balls, steam rice rolls and pack sweets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <!-- Top bar: shop name, then day and time, today's goal, coins, the shop menu and sound -->
+  <header class="topbar">
+    <!-- red fan corners, like an old shop sign board -->
+    <img class="tb-fan left" src="assets/images/fan-corner.webp" alt="" aria-hidden="true">
+    <img class="tb-fan right" src="assets/images/fan-corner.webp" alt="" aria-hidden="true">
+    <div class="brand">
+      <!-- the shop logo from the plastic bag: the girl, the cat and the shop name -->
+      <img class="brand-logo" src="assets/images/logo.webp" alt="車記小食店 Moncherie Snacks Shop" width="640" height="432">
+      <!-- a short line about the shop, next to the logo (wide screens only) -->
+      <span class="brand-tag">七八十年代香港街頭小食店<small>A little 1980s Hong Kong snack shop</small></span>
+    </div>
+    <div class="hud" aria-label="Shop status">
+      <span class="hud-item" title="Shop day and time"><span class="hud-ico clock" aria-hidden="true"></span>
+        <span><b id="hudDay">第1日</b><small id="hudTime">07:00</small></span></span>
+      <span class="hud-item" title="Customers today and daily goal"><span class="hud-ico people" aria-hidden="true"></span>
+        <span><b id="hudCust">0 / 4</b><small>今日目標 Goal</small></span>
+        <span class="hud-bar" aria-hidden="true"><i id="hudGoal"></i></span></span>
+      <span class="hud-item coins" title="Coins"><span class="coin" aria-hidden="true"></span>
+        <span><b id="coins">0</b><small>錢 Coins</small></span></span>
+      <button id="menuBtn" class="menu-btn" aria-haspopup="dialog">舖頭<small>Shop menu</small></button>
+      <button id="soundBtn" class="icon-btn" aria-pressed="true" aria-label="Sound on">♪</button>
+    </div>
+  </header>
+
+  <!-- Left: the shop picture, or the station you are working at. Right: the order ticket. -->
+  <main class="layout">
+    <section class="stage" aria-label="Shop">
+      <div class="scene-wrap" id="sceneWrap">
+        <div class="scene" id="scene">
+          <img class="shop-art" src="assets/images/shop.webp" alt="A green Hong Kong snack shop with a milk tea counter, curry fish balls, rice rolls, candy jars and a drinks fridge" width="1670" height="941">
+          <!-- the same shop at another time of day (sunset, night), painted by Cherry. It fades in over the day picture. -->
+          <img class="shop-art time-art" id="timeArt" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" aria-hidden="true" width="1670" height="941">
+          <div id="decor" class="layer"></div>
+          <!-- the light of the time of day (morning, day, sunset, night) and the lamps' glow at night -->
+          <div id="light" class="light" aria-hidden="true"><span class="glow lamp"></span><span class="glow bulbs"></span></div>
+          <div id="hotspots" class="layer"></div>
+        </div>
+      </div>
+      <div class="bench" id="bench" hidden><div id="benchBody"></div></div>
+    </section>
+    <aside class="ticket" id="ticket" aria-label="Order ticket" aria-live="polite"></aside>
+  </main>
+
+  <!-- Products, decorations and progress, in one pop-up -->
+  <div class="sheet-ov" id="sheetOv" hidden>
+    <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <img class="tb-fan left" src="assets/images/fan-corner.webp" alt="" aria-hidden="true">
+      <img class="tb-fan right" src="assets/images/fan-corner.webp" alt="" aria-hidden="true">
+      <div class="sheet-head">
+        <h2 id="sheetTitle"></h2>
+        <div class="sheet-tabs" id="sheetTabs" role="tablist">
+          <button data-sheet="products">貨品<small>Products</small></button>
+          <button data-sheet="decor">裝修<small>Decorations</small></button>
+          <button data-sheet="progress">進度<small>Progress</small></button>
+        </div>
+        <button class="icon-btn" id="sheetClose" aria-label="Close">×</button>
+      </div>
+      <div id="sheetBody"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Opening screen and closing-time summary -->
+  <div class="overlay" id="overlay" hidden>
+    <div class="ov-card" id="ovCard" role="dialog" aria-modal="true" aria-labelledby="ovTitle"></div>
+  </div>
+
+  <!-- Shared SVG filters and fills for the hand-drawn look -->
+  <svg width="0" height="0" class="defs" aria-hidden="true">
+    <defs>
+      <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4"/>
+      </filter>
+      <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="rgba(60,40,20,.13)" stroke-width="1.6"/>
+      </pattern>
+      <linearGradient id="steel" x1="0" x2="1">
+        <stop offset="0" stop-color="#8d969b"/><stop offset=".35" stop-color="#e6ebee"/>
+        <stop offset=".6" stop-color="#b9c1c5"/><stop offset="1" stop-color="#7b858a"/>
+      </linearGradient>
+      <radialGradient id="ball" cx=".35" cy=".35" r=".7">
+        <stop offset="0" stop-color="#ffe7a6"/><stop offset=".6" stop-color="var(--ball, #f2c86a)"/><stop offset="1" stop-color="#b8762a"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

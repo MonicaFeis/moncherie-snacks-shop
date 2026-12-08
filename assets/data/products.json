@@ -1,0 +1,174 @@
+{
+  "drinks": [
+    {
+      "id": "milktea",
+      "zh": "港式奶茶",
+      "en": "Hong Kong Milk Tea",
+      "price": 12,
+      "cost": 0
+    },
+    {
+      "id": "blacktea",
+      "zh": "紅茶",
+      "en": "Black Tea",
+      "price": 10,
+      "cost": 0
+    },
+    {
+      "id": "coffee",
+      "zh": "咖啡",
+      "en": "Coffee",
+      "price": 12,
+      "cost": 0
+    },
+    {
+      "id": "chaau",
+      "zh": "茶走",
+      "en": "Milk Tea with Condensed Milk",
+      "price": 14,
+      "cost": 40
+    },
+    {
+      "id": "yuenyeung",
+      "zh": "鴛鴦",
+      "en": "Coffee and Milk Tea",
+      "price": 15,
+      "cost": 60
+    }
+  ],
+  "snacks": [
+    {
+      "id": "fishball",
+      "zh": "咖喱魚蛋",
+      "en": "Curry Fish Balls",
+      "price": 10,
+      "cost": 0,
+      "img": "icon-fishball.jpg"
+    },
+    {
+      "id": "riceroll",
+      "zh": "腸粉",
+      "en": "Steamed Rice Rolls",
+      "price": 10,
+      "cost": 0,
+      "img": "icon-riceroll.jpg"
+    },
+    {
+      "id": "siumai",
+      "zh": "魚肉燒賣",
+      "en": "Fish Siu Mai",
+      "price": 11,
+      "cost": 35,
+      "img": "icon-siumai.jpg"
+    }
+  ],
+  "candies": [
+    {
+      "id": "wafer",
+      "zh": "威化餅",
+      "en": "Wafer Sticks",
+      "price": 5,
+      "cost": 0
+    },
+    {
+      "id": "rabbit",
+      "zh": "大白兔奶糖",
+      "en": "White Rabbit Candies",
+      "price": 5,
+      "cost": 0
+    },
+    {
+      "id": "honey",
+      "zh": "蜜糖",
+      "en": "Honey Candies",
+      "price": 4,
+      "cost": 0
+    },
+    {
+      "id": "ring",
+      "zh": "戒指糖",
+      "en": "Ring Candies",
+      "price": 4,
+      "cost": 0
+    },
+    {
+      "id": "flower",
+      "zh": "花花餅",
+      "en": "Flower Biscuits",
+      "price": 5,
+      "cost": 20
+    },
+    {
+      "id": "fish",
+      "zh": "魚仔餅",
+      "en": "Fish Biscuits",
+      "price": 5,
+      "cost": 20
+    },
+    {
+      "id": "iced",
+      "zh": "糖霜餅",
+      "en": "Iced Biscuits",
+      "price": 6,
+      "cost": 30
+    },
+    {
+      "id": "eggroll",
+      "zh": "雞蛋卷",
+      "en": "Egg Rolls",
+      "price": 6,
+      "cost": 30
+    }
+  ],
+  "bottles": [
+    {
+      "id": "vitasoy",
+      "zh": "維他奶",
+      "en": "Vitasoy",
+      "price": 7,
+      "cost": 0
+    },
+    {
+      "id": "kowloon",
+      "zh": "九龍牛奶",
+      "en": "Kowloon Dairy Milk",
+      "price": 8,
+      "cost": 0
+    },
+    {
+      "id": "schweppes",
+      "zh": "玉泉",
+      "en": "Schweppes Orange",
+      "price": 7,
+      "cost": 0
+    },
+    {
+      "id": "chrysanthemum",
+      "zh": "菊花茶",
+      "en": "Chrysanthemum Tea",
+      "price": 7,
+      "cost": 25
+    },
+    {
+      "id": "sprite",
+      "zh": "雪碧",
+      "en": "Sprite",
+      "price": 7,
+      "cost": 25
+    },
+    {
+      "id": "cola",
+      "zh": "可口可樂",
+      "en": "Coca-Cola",
+      "price": 7,
+      "cost": 25
+    },
+    {
+      "id": "fanta",
+      "zh": "芬達",
+      "en": "Fanta",
+      "price": 7,
+      "cost": 25
+    }
+  ]
+}

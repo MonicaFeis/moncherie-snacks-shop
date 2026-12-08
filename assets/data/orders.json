@@ -1,0 +1,625 @@
+{
+  "templates": [
+    {
+      "text": "Spicy curry fish balls, boss. Make them properly spicy!",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": true
+        }
+      ],
+      "zh": "老闆，一份辣魚蛋，要夠辣呀！"
+    },
+    {
+      "text": "Spicy fish balls and rice rolls, please. I'm starving today!",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": true
+        },
+        {
+          "kind": "riceroll"
+        }
+      ],
+      "zh": "唔該，辣魚蛋同腸粉，今日好肚餓！"
+    },
+    {
+      "text": "Curry fish balls and a plate of rice rolls, please.",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": false
+        },
+        {
+          "kind": "riceroll"
+        }
+      ],
+      "zh": "一份咖喱魚蛋，再要碟腸粉，唔該。"
+    },
+    {
+      "text": "Two sticks of curry fish balls, one each!",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": false,
+          "serve": "skewer"
+        },
+        {
+          "kind": "fishball",
+          "spicy": false,
+          "serve": "skewer"
+        }
+      ],
+      "zh": "兩串咖喱魚蛋，一人一串！"
+    },
+    {
+      "text": "Fish balls in a paper bowl, please. I'll eat them on the way.",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": false,
+          "serve": "cup"
+        }
+      ],
+      "zh": "魚蛋用紙碗裝，我要拎走食。"
+    },
+    {
+      "text": "Rice rolls with sweet sauce and sesame seeds, please!",
+      "items": [
+        {
+          "kind": "riceroll",
+          "sauces": [
+            "sweet",
+            "sesame"
+          ]
+        }
+      ],
+      "zh": "腸粉要甜醬同芝麻，唔該！"
+    },
+    {
+      "text": "Rice rolls with just soy sauce, thanks.",
+      "items": [
+        {
+          "kind": "riceroll",
+          "sauces": [
+            "soy"
+          ]
+        }
+      ],
+      "zh": "腸粉淨係要豉油就得，唔該。"
+    },
+    {
+      "text": "Rice rolls with soy sauce and sweet sauce, please.",
+      "items": [
+        {
+          "kind": "riceroll",
+          "sauces": [
+            "soy",
+            "sweet"
+          ]
+        }
+      ],
+      "zh": "腸粉要豉油同甜醬。"
+    },
+    {
+      "text": "One Hong Kong milk tea, please. Nice and silky!",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "milktea"
+        }
+      ],
+      "zh": "唔該，一杯港式奶茶，要夠香滑！"
+    },
+    {
+      "text": "A yuenyeung, please. Coffee and tea together, that's the kick I need!",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "yuenyeung"
+        }
+      ],
+      "zh": "一杯鴛鴦，咖啡同茶一齊先夠勁！"
+    },
+    {
+      "text": "A cha jau, please. I like it sweet with condensed milk.",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "chaau"
+        }
+      ],
+      "zh": "一杯茶走，我鍾意煉奶甜甜地。"
+    },
+    {
+      "text": "A hot black tea, please.",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "blacktea"
+        }
+      ],
+      "zh": "一杯熱紅茶，唔該。"
+    },
+    {
+      "text": "A hot coffee, please. I need waking up!",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "coffee"
+        }
+      ],
+      "zh": "一杯熱咖啡，提提神先！"
+    },
+    {
+      "text": "One Hong Kong milk tea and a bottle of Vitasoy.",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "milktea"
+        },
+        {
+          "kind": "bag",
+          "drinks": {
+            "vitasoy": 1
+          }
+        }
+      ],
+      "zh": "一杯港式奶茶，再要支維他奶。"
+    },
+    {
+      "text": "Got any White Rabbit candies? I'll take some.",
+      "items": [
+        {
+          "kind": "bag",
+          "candies": [
+            "rabbit"
+          ]
+        }
+      ],
+      "zh": "有冇大白兔糖呀？我要啲。"
+    },
+    {
+      "text": "Honey candies and ring candies, please.",
+      "items": [
+        {
+          "kind": "bag",
+          "candies": [
+            "honey",
+            "ring"
+          ]
+        }
+      ],
+      "zh": "我要蜜糖同戒指糖。"
+    },
+    {
+      "text": "Some White Rabbit candies and some honey candies.",
+      "items": [
+        {
+          "kind": "bag",
+          "candies": [
+            "rabbit",
+            "honey"
+          ]
+        }
+      ],
+      "zh": "大白兔同蜜糖，一樣要啲。"
+    },
+    {
+      "text": "Could you pack some flower biscuits and wafer sticks for me?",
+      "items": [
+        {
+          "kind": "bag",
+          "candies": [
+            "flower",
+            "wafer"
+          ]
+        }
+      ],
+      "zh": "幫我包啲花花餅同威化餅，唔該。"
+    },
+    {
+      "text": "White Rabbit, honey candies and ring candies. All three!",
+      "items": [
+        {
+          "kind": "bag",
+          "candies": [
+            "rabbit",
+            "honey",
+            "ring"
+          ]
+        }
+      ],
+      "zh": "大白兔、蜜糖、戒指糖，三樣都要！"
+    },
+    {
+      "text": "Spicy fish balls, rice rolls and a bottle of Vitasoy.",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": true
+        },
+        {
+          "kind": "riceroll"
+        },
+        {
+          "kind": "bag",
+          "drinks": {
+            "vitasoy": 1
+          }
+        }
+      ],
+      "zh": "辣魚蛋、腸粉，再加支維他奶。"
+    },
+    {
+      "text": "A Hong Kong milk tea and a bag of White Rabbit candies.",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "milktea"
+        },
+        {
+          "kind": "bag",
+          "candies": [
+            "rabbit"
+          ]
+        }
+      ],
+      "zh": "一杯港式奶茶，再要一袋大白兔。"
+    },
+    {
+      "text": "Any two bottled drinks and a bag of mixed sweets!",
+      "items": [
+        {
+          "kind": "bag",
+          "anyDrinks": 2,
+          "anyCandies": 2
+        }
+      ],
+      "zh": "隨便兩支汽水，再要袋雜錦糖！"
+    },
+    {
+      "text": "Two bottles of Kowloon Dairy milk, please.",
+      "items": [
+        {
+          "kind": "bag",
+          "drinks": {
+            "kowloon": 2
+          }
+        }
+      ],
+      "zh": "兩支九龍牛奶，唔該。"
+    },
+    {
+      "text": "A Schweppes, and some egg rolls for the road.",
+      "items": [
+        {
+          "kind": "bag",
+          "drinks": {
+            "schweppes": 1
+          },
+          "candies": [
+            "eggroll"
+          ]
+        }
+      ],
+      "zh": "一支玉泉，再要啲雞蛋卷路上食。"
+    },
+    {
+      "text": "Fish biscuits and a cold Fanta!",
+      "items": [
+        {
+          "kind": "bag",
+          "drinks": {
+            "fanta": 1
+          },
+          "candies": [
+            "fish"
+          ]
+        }
+      ],
+      "zh": "魚仔餅同一支凍芬達！"
+    },
+    {
+      "text": "Iced biscuits for my little sister, and a Vitasoy for me.",
+      "items": [
+        {
+          "kind": "bag",
+          "drinks": {
+            "vitasoy": 1
+          },
+          "candies": [
+            "iced"
+          ]
+        }
+      ],
+      "zh": "細妹要糖霜餅，我要支維他奶。"
+    },
+    {
+      "text": "A chrysanthemum tea and a Coca-Cola, please.",
+      "items": [
+        {
+          "kind": "bag",
+          "drinks": {
+            "chrysanthemum": 1,
+            "cola": 1
+          }
+        }
+      ],
+      "zh": "一支菊花茶同一支可樂。"
+    },
+    {
+      "text": "A Sprite and some ring candies, please!",
+      "items": [
+        {
+          "kind": "bag",
+          "drinks": {
+            "sprite": 1
+          },
+          "candies": [
+            "ring"
+          ]
+        }
+      ],
+      "zh": "雪碧同戒指糖，唔該！"
+    },
+    {
+      "text": "A yuenyeung and a stick of spicy fish balls.",
+      "items": [
+        {
+          "kind": "tea",
+          "recipe": "yuenyeung"
+        },
+        {
+          "kind": "fishball",
+          "spicy": true,
+          "serve": "skewer"
+        }
+      ],
+      "zh": "一杯鴛鴦，再要串辣魚蛋。"
+    },
+    {
+      "text": "One portion of fish siu mai, please!",
+      "items": [
+        {
+          "kind": "siumai"
+        }
+      ],
+      "zh": "一份魚肉燒賣，唔該！"
+    },
+    {
+      "text": "Siu mai on a stick, please. Easier to eat while I walk.",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "skewer"
+        }
+      ],
+      "zh": "燒賣要串住，方便我行街食。"
+    },
+    {
+      "text": "Siu mai in a paper bowl, and a milk tea.",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "cup"
+        },
+        {
+          "kind": "tea",
+          "recipe": "milktea"
+        }
+      ],
+      "zh": "燒賣用紙碗裝，再要杯奶茶。"
+    },
+    {
+      "text": "Curry fish balls and siu mai. The classic combo!",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": false
+        },
+        {
+          "kind": "siumai"
+        }
+      ],
+      "zh": "咖喱魚蛋同燒賣，經典配搭！"
+    },
+    {
+      "text": "Two sticks of siu mai and a bottle of Vitasoy.",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "skewer"
+        },
+        {
+          "kind": "siumai",
+          "serve": "skewer"
+        },
+        {
+          "kind": "bag",
+          "drinks": {
+            "vitasoy": 1
+          }
+        }
+      ],
+      "zh": "兩串燒賣，再要支維他奶。"
+    },
+    {
+      "text": "Rice rolls with everything: soy, sweet sauce, sesame sauce and sesame seeds!",
+      "items": [
+        {
+          "kind": "riceroll",
+          "sauces": [
+            "soy",
+            "sweet",
+            "sesamesauce",
+            "sesame"
+          ]
+        }
+      ],
+      "zh": "腸粉全部醬都要：豉油、甜醬、芝麻醬、芝麻！"
+    },
+    {
+      "text": "Rice rolls with sweet sauce and sesame sauce, thank you.",
+      "items": [
+        {
+          "kind": "riceroll",
+          "sauces": [
+            "sweet",
+            "sesamesauce"
+          ]
+        }
+      ],
+      "zh": "腸粉要甜醬同芝麻醬，多謝。"
+    },
+    {
+      "zh": "燒賣同魚蛋一碗過，唔該！",
+      "text": "Siu mai and fish balls in one bowl, please!",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "cup"
+        },
+        {
+          "kind": "fishball",
+          "spicy": false,
+          "serve": "cup"
+        }
+      ]
+    },
+    {
+      "zh": "魚蛋撈腸粉，裝一碗拎走。",
+      "text": "Fish balls with rice rolls, all in one bowl to go.",
+      "items": [
+        {
+          "kind": "fishball",
+          "spicy": false,
+          "serve": "cup"
+        },
+        {
+          "kind": "riceroll",
+          "serve": "cup"
+        }
+      ]
+    },
+    {
+      "zh": "老闆，三拼小食碗！燒賣、魚蛋、腸粉樣樣有！",
+      "text": "A mixed bowl, boss! Siu mai, fish balls and rice rolls, the lot!",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "cup"
+        },
+        {
+          "kind": "fishball",
+          "spicy": false,
+          "serve": "cup"
+        },
+        {
+          "kind": "riceroll",
+          "serve": "cup"
+        }
+      ]
+    },
+    {
+      "zh": "燒賣加腸粉，一碗裝好佢。",
+      "text": "Siu mai and rice rolls, in one bowl please.",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "cup"
+        },
+        {
+          "kind": "riceroll",
+          "serve": "cup"
+        }
+      ]
+    },
+    {
+      "text": "Siu mai on a stick with soy sauce and chilli oil, please!",
+      "zh": "燒賣一串，豉油同辣椒油都要！",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "skewer",
+          "sauces": [
+            "chilli",
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "A bowl of siu mai with a little soy sauce, thanks.",
+      "zh": "一碗燒賣，加少少豉油，唔該。",
+      "items": [
+        {
+          "kind": "siumai",
+          "serve": "cup",
+          "sauces": [
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Siu mai with extra chilli oil, and a Vitasoy.",
+      "zh": "燒賣加辣椒油，再要支維他奶。",
+      "items": [
+        {
+          "kind": "siumai",
+          "sauces": [
+            "chilli",
+            "soy"
+          ]
+        },
+        {
+          "kind": "bag",
+          "drinks": {
+            "vitasoy": 1
+          }
+        }
+      ]
+    }
+  ],
+  "thanks": [
+    [
+      "唔該晒！",
+      "Thank you so much!"
+    ],
+    [
+      "好香呀，正！",
+      "Smells amazing!"
+    ],
+    [
+      "聽日再嚟幫襯！",
+      "See you again tomorrow!"
+    ],
+    [
+      "同細個食嘅一模一樣！",
+      "Tastes just like when I was little!"
+    ],
+    [
+      "多謝老闆！",
+      "Thanks, boss!"
+    ],
+    [
+      "抵食夾大件！",
+      "Great value, love it!"
+    ]
+  ],
+  "arrive": [
+    [
+      "叮！有客到！",
+      "Ding! A customer's here!"
+    ],
+    [
+      "老闆，有生意！",
+      "Boss, a customer!"
+    ],
+    [
+      "有街坊嚟幫襯！",
+      "A neighbour's dropped by!"
+    ]
+  ]
+}

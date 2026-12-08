@@ -1,0 +1,15 @@
+# Mac and Windows system files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/
+.idea/
+
+# The one-file version is built from the source with tools/bundle.py, so it is not kept in the repo
+dist/
+*-single-file.html
+*.zip
+
+# Python cache from the tools
+__pycache__/

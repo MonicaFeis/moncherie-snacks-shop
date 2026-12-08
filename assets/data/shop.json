@@ -1,0 +1,342 @@
+{
+  "size": [
+    1670,
+    941
+  ],
+  "hotspots": [
+    {
+      "id": "teaCounter",
+      "station": "tea",
+      "label": "Coffee & milk tea counter",
+      "rect": [
+        312,
+        400,
+        345,
+        262
+      ],
+      "tag": "奶茶 Milk tea"
+    },
+    {
+      "id": "teaSign",
+      "station": "tea",
+      "label": "Coffee 咖啡 · Milk tea 奶茶",
+      "rect": [
+        69,
+        292,
+        181,
+        263
+      ]
+    },
+    {
+      "id": "fishballTray",
+      "station": "fishball",
+      "label": "Curry fish balls",
+      "rect": [
+        648,
+        558,
+        205,
+        100
+      ],
+      "tag": "魚蛋 Fish balls"
+    },
+    {
+      "id": "ricerollTray",
+      "station": "riceroll",
+      "label": "Steamed rice rolls",
+      "rect": [
+        853,
+        562,
+        233,
+        96
+      ],
+      "tag": "腸粉 Rice rolls"
+    },
+    {
+      "id": "steamer",
+      "station": "riceroll",
+      "label": "Steamer",
+      "rect": [
+        945,
+        398,
+        182,
+        162
+      ]
+    },
+    {
+      "id": "siumaiMenu",
+      "station": "siumai",
+      "label": "魚肉燒賣 Fish Siu Mai",
+      "rect": [
+        968,
+        292,
+        140,
+        124
+      ],
+      "tag": "燒賣 Siu mai"
+    },
+    {
+      "id": "jar-wafer",
+      "candy": "wafer",
+      "rect": [
+        1155,
+        300,
+        113,
+        155
+      ]
+    },
+    {
+      "id": "jar-iced",
+      "candy": "iced",
+      "rect": [
+        1272,
+        300,
+        113,
+        155
+      ]
+    },
+    {
+      "id": "jar-eggroll",
+      "candy": "eggroll",
+      "rect": [
+        1385,
+        300,
+        113,
+        155
+      ]
+    },
+    {
+      "id": "jar-fish",
+      "candy": "fish",
+      "rect": [
+        1497,
+        300,
+        113,
+        155
+      ]
+    },
+    {
+      "id": "jar-flower",
+      "candy": "flower",
+      "rect": [
+        1155,
+        470,
+        113,
+        158
+      ]
+    },
+    {
+      "id": "jar-rabbit",
+      "candy": "rabbit",
+      "rect": [
+        1272,
+        470,
+        113,
+        158
+      ]
+    },
+    {
+      "id": "jar-honey",
+      "candy": "honey",
+      "rect": [
+        1385,
+        470,
+        113,
+        158
+      ]
+    },
+    {
+      "id": "jar-ring",
+      "candy": "ring",
+      "rect": [
+        1497,
+        470,
+        113,
+        158
+      ]
+    },
+    {
+      "id": "bottle-vitasoy",
+      "bottle": "vitasoy",
+      "rect": [
+        1160,
+        643,
+        64,
+        192
+      ]
+    },
+    {
+      "id": "bottle-kowloon",
+      "bottle": "kowloon",
+      "rect": [
+        1226,
+        643,
+        67,
+        192
+      ]
+    },
+    {
+      "id": "bottle-schweppes",
+      "bottle": "schweppes",
+      "rect": [
+        1293,
+        643,
+        65,
+        192
+      ]
+    },
+    {
+      "id": "bottle-sprite",
+      "bottle": "sprite",
+      "rect": [
+        1358,
+        643,
+        64,
+        192
+      ]
+    },
+    {
+      "id": "bottle-cola",
+      "bottle": "cola",
+      "rect": [
+        1423,
+        643,
+        65,
+        192
+      ]
+    },
+    {
+      "id": "bottle-fanta",
+      "bottle": "fanta",
+      "rect": [
+        1488,
+        643,
+        64,
+        192
+      ]
+    },
+    {
+      "id": "bottle-chrysanthemum",
+      "bottle": "chrysanthemum",
+      "rect": [
+        1553,
+        643,
+        65,
+        192
+      ]
+    }
+  ],
+  "mat": [
+    330,
+    690,
+    800,
+    150
+  ],
+  "bell": [
+    1052,
+    628,
+    76,
+    76
+  ],
+  "cloud": [
+    14,
+    8,
+    560,
+    240
+  ],
+  "decorations": [
+    {
+      "id": "lights",
+      "zh": "暖黃燈泡",
+      "en": "Warm light bulbs",
+      "cost": 30
+    },
+    {
+      "id": "sign",
+      "zh": "咖啡奶茶招牌",
+      "en": "Coffee & milk tea sign",
+      "cost": 45
+    },
+    {
+      "id": "cat",
+      "zh": "店貓",
+      "en": "Shop cat",
+      "cost": 60
+    }
+  ],
+  "levels": [
+    {
+      "at": 0,
+      "zh": "新檔口",
+      "en": "New little stall"
+    },
+    {
+      "at": 5,
+      "zh": "街坊熟客",
+      "en": "Neighbourhood favourite"
+    },
+    {
+      "at": 15,
+      "zh": "街知巷聞",
+      "en": "Known on every street"
+    },
+    {
+      "at": 30,
+      "zh": "老字號",
+      "en": "Old trusted brand"
+    }
+  ],
+  "groupTags": [
+    {
+      "text": "糖果 Sweets",
+      "at": [
+        1383,
+        292
+      ]
+    },
+    {
+      "text": "汽水 Drinks",
+      "at": [
+        1390,
+        838
+      ]
+    }
+  ],
+  "people": [
+    {
+      "id": "mei",
+      "zh": "阿美",
+      "en": "Mei, the student",
+      "cost": 40
+    },
+    {
+      "id": "kit",
+      "zh": "阿傑",
+      "en": "Kit, in his track jacket",
+      "cost": 50
+    },
+    {
+      "id": "priya",
+      "zh": "Priya",
+      "en": "Priya from Tsim Sha Tsui",
+      "cost": 60
+    },
+    {
+      "id": "ming",
+      "zh": "阿明",
+      "en": "Ming, after work",
+      "cost": 70
+    },
+    {
+      "id": "chan",
+      "zh": "陳太",
+      "en": "Mrs Chan from upstairs",
+      "cost": 80
+    },
+    {
+      "id": "lee",
+      "zh": "李伯",
+      "en": "Uncle Lee, a regular for 30 years",
+      "cost": 90
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+# Moncherie Snacks Shop 車記小食店
+
+A cosy browser game about a small Hong Kong street snack shop in the 1980s.
+You make milk tea and coffee, cook curry fish balls, steam fish siu mai and rice rolls,
+and pack sweets and bottled drinks for your customers.
+There are no timers. Take your time, no one is rushing you.
+
+**Live game:** https://YOUR-USERNAME.github.io/moncherie-snacks-shop/
+
+---
+
+## Contents
+
+1. [Concept](#concept)
+2. [How to play](#how-to-play)
+3. [Features](#features)
+4. [Design decisions](#design-decisions)
+5. [Bugs and fixes](#bugs-and-fixes)
+6. [Testing](#testing)
+7. [Tech](#tech)
+8. [Files](#files)
+9. [Run it locally](#run-it-locally)
+10. [Deploy on GitHub Pages](#deploy-on-github-pages)
+11. [Ideas for later](#ideas-for-later)
+12. [Credits](#credits)
+
+---
+
+## Concept
+
+I grew up in Hong Kong. Small street snack shops (小食店) were part of everyday life:
+curry fish balls on a stick, rice rolls with sweet sauce, milk tea in a Black & White cup,
+sweets in big glass jars, glass bottles of Vitasoy.
+Many of these shops are gone now.
+
+This game brings that shop back as a calm, friendly place.
+
+**Goals**
+
+- **Cosy, not stressful.** No countdown and no angry customers. The clock only moves when you serve someone.
+- **Learn by doing.** Each food is made step by step, close to the real way (for example, milk tea is pulled through a tea sock 3 times).
+- **Bilingual.** All text is in Cantonese and English, with real Hong Kong food names (茶走, 鴛鴦, 燒賣).
+- **My own visual style.** Coloured-pencil illustrations, a 1980s Hong Kong colour palette (shop green, red and cream, gold lines).
+- **Works everywhere.** Desktop and phone, no install, no framework.
+
+**Target players:** casual players, people who miss old Hong Kong, and people curious about Hong Kong food.
+
+---
+
+## How to play
+
+1. Ring the bell on the order ticket to get a customer.
+2. Each item on the ticket has a button. It takes you to the right counter.
+3. Make the food step by step, then pack it: paper bowl, stick or plastic bag.
+4. When everything is on the serving counter, tap **上菜收錢 Serve** to get coins.
+5. Spend coins in the **舖頭 Shop menu** on new products, decorations and regulars.
+
+---
+
+## Features
+
+- One shop picture with invisible buttons on top. The counters the order needs glow softly.
+- One order ticket for the whole order: status (等候中 Pending, 製作中 Preparing, 完成 Completed),
+  each item with a "go" button, the serving counter, and the Serve button.
+- Every counter uses the same frame: the picture on the left, the step, a hint and one "Next" button on the right.
+- Step-by-step processes with animations:
+  - **Milk tea:** brew, pull through the tea sock 3 times, add milk and sugar, stir, pour, saucer
+  - **Coffee:** grounds in the cloth filter, pour hot water through 2 times, milk or sugar if you like
+  - **Curry fish balls:** fish balls drop into the pot, curry sauce, simmer, extra chilli after packing
+  - **Fish siu mai:** siu mai fly into the bamboo steamer, steam, then soy sauce (default) and chilli oil (extra)
+  - **Rice rolls:** batter, steam, roll, cut 2 times, then any mix of 4 sauces (a painted plate for every mix)
+- A drink guide, so players cannot make a "mystery drink" by mistake
+- Packing: paper bowl (several foods can share one bowl), stick, or plastic bag for sweets and drinks.
+  Anything can be taken out again and put back.
+- Clear messages when something is wrong (wrong package, wrong sauce, a bag that still needs drinks)
+- Time of day: the shop changes from day to sunset to night (painted versions of the shop), lights switch on at night
+- Shop day from 07:00 to 19:00, daily goal, day summary, achievements
+- Unlockable products, decorations (light bulbs, coffee and milk tea sign, shop cat)
+  and up to 3 regulars sitting on the stools
+- Progress is saved in the browser
+
+---
+
+## Design decisions
+
+| Decision | Why |
+| --- | --- |
+| **No timers.** The clock moves only when you serve (30 minutes per customer). | Cooking games are often stressful. I wanted a calm game you can play slowly, on a phone, anywhere. |
+| **One big shop picture with invisible buttons on top.** | The shop looks like an illustration, not like an app. Positions are in percent, so it scales on every screen. |
+| **One order ticket for the whole order** (first version had a cloud, a mat, a bell and tabs). | Testers said there were "too many boxes" and things overlapped. One ticket shows the customer, the items, the counter and the Serve button in one place. |
+| **Same frame for every counter.** | Players learn the layout once. Picture on the left, step and one "Next" button on the right. |
+| **One "Next" button that does the step.** | Fewer things to look for. The hint always says what to tap. |
+| **Guided drink recipes.** Ingredients a drink does not use are blocked. | In testing I made a "mystery drink" myself and did not know why. The guide teaches the real recipe instead. |
+| **Packing is its own step.** Bowl or stick for food, plastic bag only for sweets and drinks. | This is how real snack shops pack food. It also makes the "wrong packing" mistake easy to explain. |
+| **Mixed bowl.** Fish balls, siu mai and rice rolls can share one bowl. | Real customers ask for this (三拼). |
+| **Take out and put back.** | Players can fix a mistake without starting again. |
+| **Removed piece counts and portion sizes.** | No order ever asked for 3, 5 or 8 pieces, so it was an extra tap that changed nothing. |
+| **Sauces: soy sauce is the default for siu mai, chilli oil is extra.** | This is how siu mai is usually served in Hong Kong. |
+| **A painted picture for every sauce mix** (rice rolls). | I tried drawing sauces with code and layering cut-out sauces. Both looked flat and did not match the pencil style, so every mix uses a painting. |
+| **Day, sunset and night are painted pictures, not colour filters.** | A colour filter made the bright art look grey. Painted versions keep the style and let the lamps glow. |
+| **Decorations are not in the default shop.** | Light bulbs and the coffee sign were taken out of the shop picture so they can be unlocked. |
+| **Green and gold frame, plaques for the numbers.** | Inspired by old Hong Kong shop signs. Plain dark green page on phones, mosaic floor tiles on wide screens. |
+| **No framework.** Plain HTML, CSS and JavaScript modules. | Small, fast, easy to host on GitHub Pages, and good practice for front-end basics. |
+
+---
+
+## Bugs and fixes
+
+| Bug | Cause | Fix |
+| --- | --- | --- |
+| Buttons did not work at the start ("cannot play"). | The JavaScript modules were opened from a file, not a web server. | Added a one-file build for sharing, and the README explains Live Server. |
+| Things overlapped on the shop picture. | Labels, cloud and tips were drawn on top of the art. | Moved all text to the order ticket; the shop picture only has invisible buttons. |
+| A two-food bowl was counted twice. | An `else` was attached to the wrong `if`, so foods went in as a bowl **and** as single dishes. | Fixed the `if/else`; a test bot now checks mixed bowls. |
+| Changing the package reset the "taken out" items. | The package change cleared the whole packing state. | Only the package choice changes now. |
+| Wrong packing (stick instead of bowl) was accepted. | Many orders did not say how to pack, so any package matched. | Every fish ball and siu mai order now asks for a bowl or a stick, and a clear "wrong packing" message shows. |
+| Food could not be put back after taking it out of the package. | Taken-out food had no button to return. | Added a "Waiting to pack" row: tap to put it back. |
+| Sweets and drinks could not go in the same bag. | The sweets counter went straight to packing. | The counter now sends you to the drinks first if the bag needs both, and a bag with missing items cannot be finished. |
+| The "Next" button covered the last choices on phones. | The sticky button sat over the panel. | Added space at the bottom of the panel. |
+| The pinned order ticket covered the station. | The ticket was sticky on every view. | It is only pinned on the shop view now. |
+| The bell was below the screen on laptops. | The shop picture was too tall. | The shop scales so the shop and ticket fit one screen. |
+| Phone: the shop was too wide, then navbar text was cut off. | Fixed widths. | The scene fits the screen width; badges are flexible with small labels. |
+| The milk tea counter sign had no name. | It only used an icon. | All 7 counter signs now share one style: picture, Chinese name, English name. |
+| The siu mai board looked locked after unlocking. | The board was painted greyed-out in the art. | Brightened the board in the day, sunset and night pictures. |
+| Rice roll plate showed sesame seeds when they were not picked. | Any 2 sauces showed the "all sauces" plate. | Every one of the 16 sauce mixes now has its own plate. A test checks all 16 in both tap orders. |
+| Coffee used the milk tea pictures and words. | Coffee shared the tea steps. | Coffee has its own steps, button pictures and animation. |
+| Unlockable sign area glowed before the sign was bought. | The tap area was always there. | The tap area only appears after unlocking. |
+| Regulars and the cat looked too small or floating. | Positions came from the old shop picture. | Measured the stools and floor in the new picture; regulars sit on the stools and the cat sits on the floor with a shadow. |
+| The day went too fast. | Each customer moved the clock 1 hour (12 a day). | Now 30 minutes (24 a day). |
+| Lock icons were painted into new scene pictures. | The pictures were made from game screenshots. | A script puts the clean locked items back and recolours them to the light. |
+
+---
+
+## Testing
+
+**Automated play test (Playwright).** A test bot plays full shop days:
+every order type, packing, the day summary and the next day.
+It runs on desktop (1440 × 900, 1280 × 720) and phone (390 × 844) and checks there are no errors in the console.
+
+**Feature checks**
+
+- Every rice roll sauce mix (16 mixes, in both tap orders) shows the right plate
+- Wrong packing and wrong sauce show a message and keep the Serve button locked
+- Take out and put back while packing
+- Sweets and drinks in one bag
+- Coffee process from start to finish
+- Day, sunset and night pictures, with and without the light bulbs
+- Unlocking products, decorations and regulars; the sign area only works after unlocking
+
+**Manual testing** on desktop browsers and phones by me and friends.
+
+---
+
+## Tech
+
+- HTML5, CSS3 and plain JavaScript (ES modules), no framework
+- Game data in JSON files (`assets/data`)
+- Progress is saved in the browser with localStorage
+- Sound effects made with the Web Audio API (no sound files)
+- Positions on the shop picture are in percent, so it scales on every screen
+- Python scripts (in `tools/`) to cut out drawings and prepare scene pictures
+
+---
+
+## Files
+
+```
+index.html                  the page
+assets/css/style.css        all the styles
+assets/data/products.json   products, prices and unlock costs
+assets/data/orders.json     what customers order (Cantonese and English)
+assets/data/shop.json       buttons on the shop picture, decorations, regulars, levels
+assets/images/              all pictures
+assets/js/main.js           starts the game and connects everything
+assets/js/game.js           shared game object
+assets/js/state.js          save and load
+assets/js/catalog.js        product names, pictures, and checking if an item is right
+assets/js/orders.js         new orders, checking and serving
+assets/js/scene.js          shop picture, order ticket, decorations, regulars
+assets/js/panels.js         Shop menu: products, decorations and regulars, progress
+assets/js/messages.js       short messages in Cantonese and English
+assets/js/progress.js       shop day, clock, daily goal and achievements
+assets/js/overlay.js        opening card and day summary
+assets/js/sound.js          small sound effects
+assets/js/helpers.js        small shared helpers
+assets/js/stations/         one file for each counter: tea, fishball, siumai, riceroll, candy, drinks, bag (packing)
+                            closeup.js = the shared counter frame, shelf.js = shared code for candy and drinks
+tools/bundle.py             builds a one-file version of the game (for sharing)
+tools/cutout.py             cuts a drawing out of its paper background
+tools/time_scene.py         lines up a day / sunset / night picture and removes painted lock icons
+```
+
+---
+
+## Run it locally
+
+The game loads its JSON data and JS modules, so it needs a small web server
+(double-clicking `index.html` will not work).
+
+- In VS Code: install the **Live Server** extension, right-click `index.html`, choose "Open with Live Server".
+- Or in a terminal, in this folder: `python3 -m http.server` and open http://localhost:8000
+
+---
+
+## Deploy on GitHub Pages
+
+1. Push the repo to GitHub (or upload the files on github.com).
+2. Go to **Settings → Pages**, choose "Deploy from a branch", branch `main`, folder `/ (root)`.
+3. After a minute the game is live at `https://<your-username>.github.io/<repo-name>/`.
+
+---
+
+## Ideas for later
+
+- More street snacks (egg waffles 雞蛋仔, 碗仔翅)
+- Black coffee picture when no milk is added
+- More than one customer at a time
+- A 1980s wall clock as a decoration
+- An AI helper that writes new customer lines in the shop's style (needs a small backend for the API key)
+
+---
+
+## Credits
+
+- Game idea, design, art direction and all illustrations: Cherry (Monica) / moncherie.
+  The illustrations were made with an AI image tool, from my own sketches, mockups and direction.
+- Code: written with help from Claude (Anthropic), reviewed and tested by me.
+- Fonts: LXGW WenKai TC and Patrick Hand (Google Fonts).
