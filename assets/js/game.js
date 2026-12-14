@@ -7,7 +7,7 @@ export const game = {
   ready: [],       // cooked food waiting on the Packaging screen
   current: null,   // id of the open station
   st: {},          // working state for each station
-  busy: false      // true while an animation is playing
+  busy: false,     // true while an animation is playing
 };
 
 // A tiny event helper, so modules can ask for a redraw without importing each other.

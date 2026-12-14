@@ -101,12 +101,14 @@ export function itemLabel(it) {
 }
 
 export function dishImg(d) {
-  if (d.kind === 'tea') return pic(d.recipe === 'milktea' ? 'icon-milktea.jpg' : 'icon-cup.jpg');
+  // drinks: Cherry's painted cup (no background), with the drink's own colour
+  const CUPS = { blacktea: 'blacktea-cup.webp', milktea: 'cup-milktea.webp', coffee: 'cup-coffee.webp', chaau: 'cup-chaau.webp', yuenyeung: 'cup-yuenyeung.webp' };
+  if (d.kind === 'tea') return pic(CUPS[d.recipe] || 'mystery-cup.webp');
   if (d.kind === 'bowl') return pic(`bowl-${['fishball', 'riceroll', 'siumai'].filter(k => d.foods.some(f => f.kind === k)).join('-')}.webp`);
   if (d.kind === 'fishball') return pic(d.serve === 'cup' ? 'bowl-fishball.webp' : d.spicy ? 'stick-fishball-chilli.webp' : 'stick-fishball.webp');
   if (d.kind === 'riceroll') return pic(d.serve === 'cup' ? 'bowl-riceroll.webp' : 'icon-riceroll.jpg');
   if (d.kind === 'siumai') return pic(d.serve === 'cup' ? 'bowl-siumai.webp' : siumaiStick(d.sauces));
-  return pic('pack-bag.jpg');
+  return pic('dish-bag.webp');
 }
 
 // Which product ids an order line needs to be unlocked.

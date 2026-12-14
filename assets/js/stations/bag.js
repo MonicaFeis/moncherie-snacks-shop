@@ -31,6 +31,9 @@ function bowlImg(kinds) {
   return pic(`bowl-${k.join('-')}.webp`);
 }
 
+// Cherry's clear plastic lid for the paper bowl. Tap it to put it on the bowl.
+const LID = pic('lid.webp');
+
 // Bowl: all the chosen food shares one bowl. Stick: one skewer for each food.
 // Each food in the bowl has its own small "take out" button under the picture.
 function potsHtml(s, inside) {
@@ -42,8 +45,8 @@ function potsHtml(s, inside) {
     return `<div class="pk-pot bowl"><img src="${bowlImg(kinds)}" alt="A paper bowl with ${esc(inside.map(x => x.label).join(', '))}">${qty}</div>
       <div class="pk-outs">${inside.map(x => `<button class="pk-out" ${take(x)}>× ${esc(product(x.kind).zh)}</button>`).join('')}</div>`;
   }
-  // fish balls with extra chilli get the skewer with chilli sauce on top
-  const stickImg = x => (x.kind === 'fishball' && s.chilli ? 'stick-fishball-chilli.webp' : x.kind === 'siumai' ? siumaiStick(x.sauces) : `stick-${x.kind}.webp`);
+  // fish balls with extra chilli (chosen at the fish ball counter) get the skewer with chilli sauce on top
+  const stickImg = x => (x.kind === 'fishball' && x.spicy ? 'stick-fishball-chilli.webp' : x.kind === 'siumai' ? siumaiStick(x.sauces) : `stick-${x.kind}.webp`);
   return inside.map(x => `<button class="pk-pot stick" ${take(x)}><img src="${pic(stickImg(x))}" alt="${esc(x.label)} on a stick">${qty}</button>`).join('');
 }
 
@@ -68,7 +71,7 @@ function insideList(s, ctx) {
   const list = [];
   ctx.ready().forEach((r, i) => {
     if (s.off.includes(`ready:${i}`) || !pkg.allows.includes(r.kind)) return;
-    list.push({ key: `ready:${i}`, kind: r.kind, sauces: r.sauces || [], img: pic(ITEMS.find(x => x.id === r.kind).img), label: product(r.kind).en, food: true });
+    list.push({ key: `ready:${i}`, kind: r.kind, sauces: r.sauces || [], spicy: !!r.spicy, img: pic(ITEMS.find(x => x.id === r.kind).img), label: product(r.kind).en, food: true });
   });
   if (s.pkg === 'bag') {
     ctx.tray().items.forEach((t, i) => {
@@ -82,7 +85,7 @@ export default {
   id: 'bag', en: 'Packing', zh: '包裝',
   fullView: true,
 
-  fresh() { return { pkg: null, off: [], qty: 1, chilli: false, tying: false, items: [], tied: false }; },
+  fresh() { return { pkg: null, off: [], qty: 1, tying: false, items: [], tied: false }; },
 
   render(s, ctx) {
     const c = counts(ctx);
@@ -92,7 +95,6 @@ export default {
     const pkg = PACKAGES.find(p => p.id === s.pkg);
     const inside = insideList(s, ctx);
     const foodsInside = inside.filter(x => x.food).length;
-    const hasFish = inside.some(x => x.kind === 'fishball');
     // things waiting that do not fit this package
     const other = PACKAGES.filter(p => p.id !== s.pkg).map(p => ({ p, n: p.allows.reduce((a, k) => a + (c[k] || 0), 0) })).find(x => x.n && !x.p.allows.some(k => pkg.allows.includes(k)));
     const step = !inside.length ? 0 : 1;
@@ -104,6 +106,7 @@ export default {
           : '<span class="pk-empty">袋仲係空嘅。The bag is empty.</span>'}</div>
         <img class="pk-zbag front" src="${pic('bag.webp')}" alt="">
         ${s.tying ? '<span class="tie"></span>' : ''}` : `<div class="pk-pots">${potsHtml(s, inside)}</div>`}
+        ${s.pkg === 'bowl' && inside.length ? `<span class="pk-arrow" aria-hidden="true"></span><img class="pk-lid${s.tying ? ' on' : ''}" src="${LID}" alt="A clear plastic lid">` : ''}
       </div></div>`;
     // the stick says what goes on it: fish balls, siu mai, or both
     const stickName = c.siumai && !c.fishball ? { zh: '燒賣串', en: 'Siu mai on a stick', src: pic('stick-siumai.webp') }
@@ -115,8 +118,6 @@ export default {
       return choice({ act: `pkg:${p.id}`, img: p.img, src: name.src || undefined, zh: name.zh, en: n ? `${name.en} · ${n}` : name.en, active: s.pkg === p.id, on: n > 0 || s.pkg === p.id });
     }).join('');
     const qtyHtml = '';  // one portion per package (no quantity choice)
-    const chilli = hasFish ? `<button class="toggle${s.chilli ? ' on' : ''}" data-act="chilli" aria-pressed="${s.chilli}">
-      <span class="fb-chilli${s.chilli ? ' yes' : ''}"></span><span><b>加辣醬</b> Extra chilli on the fish balls</span></button>` : '';
     const nothing = !food && !ctx.tray().items.length;
     // the food waiting to be packed: tap to put it in the package, tap again to take it out.
     // So food you took out can always go back in.
@@ -139,9 +140,13 @@ export default {
       steps: [['揀包裝', 'Choose a package'], ['完成外賣', 'Check and finish']], step, picture: zoom,
       hint: nothing ? '未有嘢等包裝。先去整嘢食。Nothing to pack yet. Make something first.'
         : `撳包裝入面嘅嘢可以拎走，喺下面再撳就放返入去。Tap anything inside to take it out. Tap it below to put it back.${other ? `<br>仲有 ${other.n} 樣要用${other.p.zh}。${other.n} more need the ${other.p.en.toLowerCase()}.` : ''}`,
-      controls: `<div class="wb-group"><p class="wb-label">包裝 · Package</p><div class="ch-row">${pkgs}</div></div>${addMore}${foodGroup}${qtyHtml}${chilli}`,
-      next: { act: 'finish', zh: '完成外賣', en: 'Finish takeaway', on: inside.length > 0, img: s.pkg === 'bag' ? 'pk-bag.jpg' : s.pkg === 'stick' ? 'pk-stick.jpg' : 'pk-bowl.jpg' },
-      resetAct: 'redo', reset: ['重新包裝', 'Redo packing'], busy: s.tying
+      controls: `<div class="wb-group"><p class="wb-label">包裝 · Package</p><div class="ch-row">${pkgs}</div></div>${addMore}${foodGroup}${qtyHtml}`,
+      next: { act: 'finish', zh: '完成包裝', en: 'Finish packing', on: inside.length > 0, img: s.pkg === 'bag' ? 'pk-bag.jpg' : s.pkg === 'stick' ? 'pk-stick.jpg' : 'pk-bowl.jpg',
+        // the hand game (one tap is enough): tie the bag, put the lid on the bowl, or wrap the stick in paper
+        game: { type: 'tap', taps: 1, at: s.pkg === 'bowl' ? [76, 62] : [50, 50],
+          tip: s.pkg === 'bag' ? ['撳一下綁好個袋', 'Tap to tie the bag'] : s.pkg === 'stick' ? ['撳一下包好紙', 'Tap to wrap it'] : ['撳一下蓋好碗', 'Tap to put the lid on'] } },
+      resetAct: 'redo', reset: ['重新包裝', 'Redo packing'], busy: s.tying,
+      keepNext: true, titleIcon: 'sign-pack.jpg'   // the Finish button stays (tapping the picture also finishes)
     });
   },
 
@@ -169,8 +174,7 @@ export default {
       ctx.sound('click');
       return;
     }
-    if (act === 'redo') { s.off = ready.map((r, i) => `ready:${i}`); tray.items.length = 0; s.chilli = false; ctx.sound('click'); ctx.toast({ zh: '清空咗，再包過！', en: 'Emptied. Pack it again!' }); return; }
-    if (act === 'chilli') { s.chilli = !s.chilli; ctx.sound('pop'); return; }
+    if (act === 'redo') { s.off = ready.map((r, i) => `ready:${i}`); tray.items.length = 0; ctx.sound('click'); ctx.toast({ zh: '清空咗，再包過！', en: 'Emptied. Pack it again!' }); return; }
     if (act === 'finish' && s.pkg === 'bag') {
       // do not close a bag that is still missing what the customer asked for
       const need = ctx.bagNeeds();
@@ -183,7 +187,7 @@ export default {
     if (act === 'finish') {
       const inside = insideList(s, ctx);
       const foodIdx = inside.filter(x => x.food).map(x => Number(x.key.slice(6)));
-      const foods = foodIdx.map(i => ({ ...ready[i], serve: SERVE_OF[s.pkg], ...(ready[i].kind === 'fishball' ? { spicy: s.chilli } : {}) }));
+      const foods = foodIdx.map(i => ({ ...ready[i], serve: SERVE_OF[s.pkg], ...(ready[i].kind === 'fishball' ? { spicy: !!ready[i].spicy } : {}) }));
       const dishes = [];
       if (s.pkg === 'bag') {
         const candies = [...new Set(tray.items.filter(i => i.type === 'candy').map(i => i.id))];

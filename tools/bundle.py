@@ -52,15 +52,26 @@ for mod in module_order():
 
 data = {k: json.load(open(os.path.join(ROOT, 'assets/data', k + '.json'), encoding='utf-8')) for k in ['products', 'orders', 'shop']}
 images = {}
+# The pictures are made smaller for the one file, so phones can open it.
+# A very big file (15 MB) did not start on iPhone. The project pictures are not changed.
+from PIL import Image
+import io
+BIG = ('shop', 'intro')   # the shop scenes and the intro card keep more detail
 for f in sorted(os.listdir(os.path.join(ROOT, 'assets/images'))):
-    mime = 'image/webp' if f.endswith('.webp') else 'image/jpeg'
-    b = base64.b64encode(open(os.path.join(ROOT, 'assets/images', f), 'rb').read()).decode()
-    images[f] = f'data:{mime};base64,{b}'
+    im = Image.open(os.path.join(ROOT, 'assets/images', f))
+    im = im.convert('RGBA') if im.mode in ('RGBA', 'LA', 'P') else im.convert('RGB')
+    most = 1200 if f.startswith(BIG) else 720
+    if max(im.size) > most:
+        im.thumbnail((most, most), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, 'WEBP', quality=70, method=6)
+    b = base64.b64encode(buf.getvalue()).decode()
+    images[f] = f'data:image/webp;base64,{b}'
 
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 css = open(os.path.join(ROOT, 'assets/css/style.css'), encoding='utf-8').read()
 html = html.replace('<link rel="stylesheet" href="assets/css/style.css">', f'<style>\n{css}\n</style>')
-html = html.replace('src="assets/images/shop.webp"', 'src="data:image/gif;base64,R0lGODlhAQABAAAAACw="')
+html = html.replace('src="assets/images/shop.webp"', 'src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"')
 # small pictures written straight in the HTML (like the logo) are put in place now
 for f, uri in images.items():
     if f != 'shop.webp':

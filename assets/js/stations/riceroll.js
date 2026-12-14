@@ -1,12 +1,11 @@
 // Steamed Rice Rolls counter (腸粉檔), with its own close-up screen.
-// The three process pictures (pour, steam, roll) are the buttons for the first steps.
+// Pour the batter (it steams by itself) → roll → cut → sauces.
 import { pic } from '../catalog.js';
 import { wait } from '../helpers.js';
-import { bench, choice } from './closeup.js';
+import { bench } from './closeup.js';
 
 const STEPS = [
   ['倒入米漿', 'Pour the rice batter'],
-  ['蒸熟腸粉', 'Steam until cooked'],
   ['取出並捲起', 'Lift and roll the rice sheet'],
   ['用剪刀剪件', 'Cut into pieces with scissors'],
   ['選擇醬汁', 'Add sauces'],
@@ -17,12 +16,11 @@ const CUTS = 2; // cut the roll 2 times
 
 
 function stepOf(s) {
-  if (!s.batter) return 0;
-  if (!s.steamed) return 1;
-  if (!s.rolled) return 2;
-  if (s.cuts < CUTS) return 3;
-  if (!s.saucesDone) return 4;
-  return 5;
+  if (!s.batter) return 0;   // the batter steams by itself once poured (no separate steam step)
+  if (!s.rolled) return 1;
+  if (s.cuts < CUTS) return 2;
+  if (!s.saucesDone) return 3;
+  return 4;
 }
 
 // A drawing on the tray shows each stage: batter, rice sheet, plain white rolls, cut rolls.
@@ -30,19 +28,20 @@ function stepOf(s) {
 // The sauce layers, in the order they go on (from the sauce guide picture).
 const LAYERS = ['soy', 'sweet', 'sesamesauce', 'sesame'];
 
-// The rice roll pictures (from the rice roll animation):
-// 0 empty steaming tray, 1 batter poured in, 2 steamed rice sheet, 3 lifting the sheet, 4 rolled up,
-// 5 cutting with scissors, 6 plain rolls on the plate, 7 soy sauce on top, 8 all the sauces and sesame.
+// Cherry's rice roll animation, 9 pictures:
+// 0 empty steaming tray, 1 batter poured in, 2 steamed rice sheet, 3 rolled up, 4 cutting with scissors,
+// 5 plain rolls on the plate, 6 soy sauce going on, 7 sweet sauce going on, 8 sesame sauce going on.
 const FRAME_ALT = ['An empty steaming tray on the stove', 'Rice batter poured into the tray', 'A steamed rice sheet in the tray',
-  'Lifting the rice sheet', 'The rice sheet rolled up', 'Cutting the roll with scissors', 'Plain rice rolls on a plate',
-  'Rice rolls with soy sauce', 'Rice rolls with sauces and sesame seeds'];
+  'The rice sheet rolled up', 'Cutting the roll with scissors', 'Plain rice rolls on a plate',
+  'Pouring soy sauce on the rice rolls', 'Pouring sweet sauce on the rice rolls', 'Pouring sesame sauce on the rice rolls'];
+const F = n => `rr-r${n}.webp`;
+const POUR = { soy: 6, sweet: 7, sesamesauce: 8 };   // the picture of each sauce being poured on
 
 function frameOf(s) {
   if (s.frame != null) return s.frame; // a frame of a short animation
   if (!s.batter) return 0;
-  if (!s.steamed) return 1;
   if (!s.rolled) return 2;
-  return s.cuts ? 5 : 4;
+  return s.cuts ? 4 : 3;
 }
 
 // After cutting: the rolls on the plate, filling the counter.
@@ -57,17 +56,17 @@ const PLATES = ['soy', 'sweet', 'sesame', 'sesamesauce',
 
 function plateOf(sauces) {
   const key = [...sauces].sort().join('-');
-  if (!sauces.length) return 'rr-f6.webp';
+  if (!sauces.length) return F(5);
   if (sauces.length === 4) return 'rr-plate-all.webp';
   return PLATES.includes(key) ? `rr-plate-${key}.webp` : 'rr-plate-all.webp';
 }
 
 function saucedView(s) {
-  const f = s.frame != null ? s.frame : 6;
+  const f = s.frame != null ? s.frame : 5;
   const label = s.sauces.length
     ? s.sauces.map(id => SAUCES.find(x => x[0] === id)).map(([, zh, en]) => `${zh} ${en}`).join(' + ')
     : '原味腸粉 Plain Rice Rolls';
-  const src = s.frame != null ? `rr-f${f}.webp` : plateOf(s.sauces);
+  const src = s.frame != null ? F(f) : plateOf(s.sauces);
   return `<div class="rr-big wide"><img class="rr-frame" src="${pic(src)}" alt="${FRAME_ALT[f]}: ${label}"></div>`;
 }
 
@@ -80,48 +79,49 @@ export default {
   },
 
   render(s, ctx) {
-    const step = Math.min(stepOf(s), 4); // sauces, then straight to packing
+    const step = Math.min(stepOf(s), 3); // sauces, then straight to packing
     const want = ctx.currentOrder() && ctx.currentOrder().items.find(it => it.kind === 'riceroll');
     const picture = s.cuts >= CUTS
       ? `<div class="tv-stage rr-stage sauced">${saucedView(s)}</div>`
       : `<div class="tv-stage rr-stage${s.cutting ? ' cutting' : ''}${s.steaming ? ' brewing' : ''}">
-          <img class="tv-art rr-frame" src="${pic(`rr-f${frameOf(s)}.webp`)}" alt="${FRAME_ALT[frameOf(s)]}">
-          <button class="rr-cut${step === 3 ? ' need' : ''}" data-act="cut" ${step === 3 ? '' : 'disabled'} aria-label="Cut the rice roll"></button>
+          <img class="tv-art rr-frame" src="${pic(F(frameOf(s)))}" alt="${FRAME_ALT[frameOf(s)]}">
+          <button class="rr-cut${step === 2 ? ' need' : ''}" data-act="cut" ${step === 2 ? '' : 'disabled'} aria-label="Cut the rice roll"></button>
         </div>`;
-    const sauces = SAUCES.map(([id, zh, en]) => choice({ act: `sauce:${id}`, img: `rr-${id}.jpg`, zh, en, active: s.sauces.includes(id),
-      need: want && want.sauces && want.sauces.includes(id) && !s.sauces.includes(id) })).join('');
     const next = [
-      { act: 'batter', zh: '倒入米漿', en: 'Pour the batter', img: 'rr-p1.jpg' },
-      { act: 'steam', zh: s.steaming ? `蒸緊… ${Math.round((s.progress || 0) * 100)}%` : '蒸', en: s.steaming ? 'Steaming…' : 'Steam it', img: 'rr-p2.jpg' },
-      { act: 'roll', zh: '捲起', en: 'Lift and roll', img: 'rr-p3.jpg' },
-      { act: 'cut', zh: `剪件 (${s.cuts}/${CUTS})`, en: `Cut (${s.cuts}/${CUTS})` },
+      { act: 'batter', zh: '倒入米漿', en: 'Pour the batter', img: 'rr-p1.jpg', game: { type: 'pour', at: [45, 55], tip: ['拎起壺，向左傾倒米漿', 'Tilt the jug to pour the batter'], frames: [F(0), F(1), F(2)] } },
+      { act: 'roll', zh: '捲起', en: 'Lift and roll', img: 'rr-p3.jpg', game: { type: 'swipeup', frames: [F(2), F(3)] } },
+      { act: 'cut', zh: `剪件 (${s.cuts}/${CUTS})`, en: `Cut (${s.cuts}/${CUTS})`, game: { type: 'cut', line: s.cuts ? 62 : 38, frames: [F(3), F(4)] } },
       { act: 'serve', zh: '拎去包裝', en: 'Take to packing', img: 'bowl-riceroll.webp' }
     ][step];
-    const hint = ['米漿倒落蒸盤。Pour the rice batter into the tray.', '蒸熟成一塊腸粉皮。Steam it into a soft rice sheet.',
-      '剷起捲好。Lift the sheet and roll it up.', `撳較剪或者腸粉，剪 ${CUTS} 下。Tap the roll ${CUTS} times to cut it.`,
+    const hint = ['米漿倒落蒸盤，蒸熟成腸粉皮。Pour the batter; it steams into a soft rice sheet.',
+      '剷起捲好。Lift the sheet and roll it up.', `沿虛線向下劃，剪 ${CUTS} 下。Swipe down the line to cut it ${CUTS} times.`,
       '淋醬汁、灑芝麻。Add the sauces and toppings.'][step];
     return bench({
-      sign: 'sign-riceroll.jpg', signAlt: '腸粉檔 Steamed Rice Rolls', signText: ['腸粉檔', 'Steamed Rice Rolls'],
-      steps: [['倒入米漿', 'Pour the rice batter'], ['蒸熟', 'Steam until cooked'], ['捲起', 'Lift and roll'], ['剪件', 'Cut into pieces'], ['加醬', 'Add sauces and toppings']],
+      sign: 'sign-riceroll.jpg', signAlt: '腸粉檔 Steamed Rice Rolls', signText: ['腸粉檔', 'Steamed Rice Rolls'], ready: step === 3 ? ['腸粉 整好啦！', 'Rice rolls are ready!'] : null,
+      steps: [['倒入米漿', 'Pour the rice batter'], ['捲起', 'Lift and roll'], ['剪件', 'Cut into pieces'], ['加醬', 'Add sauces and toppings']],
       step, picture, hint, next, busy: s.steaming || s.cutting || s.frame != null,
       want: want && want.sauces ? want.sauces.map(x => SAUCES.find(y => y[0] === x)).map(([, zh, en]) => `${zh} ${en}`).join(' · ') : '',
-      controls: step === 4 ? `<div class="wb-group"><p class="wb-label">醬汁及配料 · Sauces (pick any)</p><div class="ch-row">${sauces}</div></div>` : ''
+      // (the sauces are bubbles on the picture, so no list in the panel)
+      // the sauces as round bubbles on the picture too
+      picks: step === 3 ? SAUCES.map(([id, zh, en]) => ({ act: `sauce:${id}`, img: `rr-${id}.jpg`, zh, en, active: s.sauces.includes(id), on: s.frame == null })) : null
     });
   },
 
   async act(s, act, ctx) {
     if (act === 'back') { ctx.back(); return; }
     if (act === 'reset') { Object.assign(s, this.fresh()); return; }
-    if (act === 'batter') { s.frame = 1; ctx.redraw(); ctx.sound('pour'); await wait(400); s.frame = null; s.batter = true; }
-    if (act === 'steam') {
-      s.steaming = true; ctx.sound('sizzle');
-      for (let i = 1; i <= 6; i++) { s.progress = i / 6; ctx.redraw(); await wait(250); }
-      s.steaming = false; s.steamed = true;
+    if (act === 'batter') {
+      // play: the batter is poured, then it steams into a rice sheet
+      s.frame = 1; ctx.redraw(); ctx.sound('pour');
+      await wait(450);
+      s.frame = 2; ctx.redraw(); ctx.sound('sizzle');
+      await wait(450);
+      s.frame = null; s.batter = true; s.steamed = true;
     }
     if (act === 'roll') {
-      // play: lift the rice sheet → roll it up
+      // play: the rice sheet is rolled up
       s.frame = 3; ctx.redraw(); ctx.sound('pop');
-      await wait(650);
+      await wait(500);
       s.frame = null; s.rolled = true;
     }
     if (act === 'cut') {
@@ -132,6 +132,12 @@ export default {
     if (act.startsWith('sauce:')) {
       const id = act.slice(6);
       const adding = !s.sauces.includes(id);
+      if (adding && POUR[id]) {
+        // play: the sauce bottle pours over the rolls
+        s.frame = POUR[id]; ctx.redraw(); ctx.sound('pour');
+        await wait(600);
+        s.frame = null;
+      }
       s.sauces = adding ? [...s.sauces, id] : s.sauces.filter(x => x !== id);
       ctx.sound('pop');
 

@@ -1,7 +1,10 @@
 // Small helpers used by many files.
 
 export const $ = (sel, root = document) => root.querySelector(sel);
-export const wait = ms => new Promise(r => setTimeout(r, ms));
+// After a hand game, the hand already played the animation, so the station's own animation runs faster.
+export const speed = { fast: false };
+// speed.fast: a hand game already showed the animation, so the step does not wait.
+export const wait = ms => new Promise(r => setTimeout(r, speed.fast ? 0 : ms));
 
 // Make text safe before we put it inside HTML.
 export function esc(v) {

@@ -117,7 +117,7 @@ export function renderTicket(thanks) {
   if (!game.order) {
     box.className = 'ticket idle';
     box.innerHTML = `<div class="tk-paper tk-idle">
-      <span class="tk-bell" aria-hidden="true"></span>
+      <span class="tk-bell" aria-hidden="true"><img src="${pic('bell.webp')}" alt=""></span>
       <p class="tk-idle-t">冇客等緊<span>No customer yet</span></p>
       <p class="tk-idle-s">今日招呼咗 ${s.today.served} 位客人。<br>${s.today.served} served today.</p>
       <button class="tk-primary" data-ring="1">撳鐘叫客<small>Ring for a customer</small></button></div>`;
@@ -134,20 +134,20 @@ export function renderTicket(thanks) {
     const why = r.dish < 0 ? whyWrong(r.item, usedParts) : null;
     const warn = why ? `<span class="tk-warn" role="alert">${esc(why[0])}<small>${esc(why[1])} 撳 × 拎走再整 · Tap × to take it off and redo.</small></span>` : '';
     return `<li class="${r.dish > -1 ? 'done' : ''}${why ? ' wrong' : ''}"><img src="${itemPic(r.item)}" alt=""><span class="tk-name">${esc(itemLabel(r.item))}${warn}</span>
-      ${ls.tag ? `<span class="tk-tick" aria-label="Done">✓</span>` : `<button class="tk-go" data-go="${ls.go}">${ls.btn[0]}<small>${ls.btn[1]}</small></button>`}</li>`;
+      ${ls.tag ? `<img class="tk-tick pic" src="${pic('tick.webp')}" alt="Done">` : `<button class="tk-go" data-go="${ls.go}">${ls.btn[0]}<small>${ls.btn[1]}</small></button>`}</li>`;
   }).join('');
   const counter = game.counter.map((d, i) => `<span class="tk-dish${okIdx.has(i) ? ' ok' : ' extra'}" title="${esc(dishLabel(d))}">
       <img src="${dishImg(d)}" alt="${esc(dishLabel(d))}"><button data-remove="${i}" aria-label="Take ${esc(dishLabel(d))} off the counter">×</button></span>`).join('');
   const left = res.filter(r => r.dish < 0).length;
   box.className = `ticket ${st}`;
   box.innerHTML = `<div class="tk-paper">
-    <p class="tk-head"><span class="tk-no">No. ${String(s.served + 1).padStart(3, '0')}</span>
-      <span class="tk-status ${st}">${STATUS[st][0]} · ${STATUS[st][1]}</span></p>
+    <p class="tk-head"><span class="tk-no"><i class="tk-clip" aria-hidden="true"></i>No. ${String(s.served + 1).padStart(3, '0')}</span>
+      <span class="tk-status ${st}">${st === 'ready' ? `<img src="${pic('bell.webp')}" alt="">` : ''}${STATUS[st][0]} · ${STATUS[st][1]}</span></p>
     <p class="tk-quote">${esc(o.zh || '')}<span>${esc(o.text)}</span></p>
     <ul class="tk-items">${lines}</ul>
-    <div class="tk-counter"><p>出餐枱 On the counter</p><div>${counter || '<span class="tk-empty">整好嘅嘢會放喺度。Finished items wait here.</span>'}</div></div>
+    <div class="tk-counter"><p><b>出餐枱</b> On the counter</p><div>${counter ? `<span class="tk-tray">${counter}</span>` : '<span class="tk-empty">整好嘅嘢會放喺度。Finished items wait here.</span>'}</div></div>
     <button class="tk-primary${st === 'ready' ? ' go' : ''}" data-serve="1" ${st === 'ready' ? '' : 'disabled'}>
-      ${st === 'ready' ? `上菜收錢<small>Serve · ${o.price} coins</small>` : `仲差 ${left} 樣<small>${left} more to make</small>`}</button></div>`;
+      ${st === 'ready' ? `上菜收錢<small>Serve · ${o.price} coins</small><span class="coin tk-coin" aria-hidden="true"></span>` : `仲差 ${left} 樣<small>${left} more to make</small>`}</button></div>`;
 }
 
 // Decorations the player can buy, drawn by Cherry in the same pencil style as the shop.

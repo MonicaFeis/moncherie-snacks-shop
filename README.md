@@ -5,7 +5,7 @@ You make milk tea and coffee, cook curry fish balls, steam fish siu mai and rice
 and pack sweets and bottled drinks for your customers.
 There are no timers. Take your time, no one is rushing you.
 
-**Live game:** https://YOUR-USERNAME.github.io/moncherie-snacks-shop/
+**Live game:** https://monicafeis.github.io/moncherie-snacks-shop/
 
 ---
 
@@ -59,6 +59,18 @@ This game brings that shop back as a calm, friendly place.
 
 ## Features
 
+- **Hand games like Cooking Mama:** drag the food into the pot, tilt the painted hot water pot, jug or ladle to pour,
+  stir in circles with the painted spoon or ladle, swipe to cut, roll and put on a lid, tap with the painted hand. The painted pictures fade smoothly with your hand.
+  Cosy rules: no timer, no score, no stars and no fail. The Next button still works (keyboard, screen readers).
+- **Counter screens in Cherry's own design:** the 車記小食店 logo under a red and cream awning, labelled Back and Reset
+  buttons, step dots on one line, a "do it 3 times" picture row, a green "ready!" banner with the painted tick,
+  and the recipe line at the bottom. The candy counter has a red order tray with 9 places and a 0/9 tag;
+  the order ticket has a clipped number tag, a "Ready to serve" bell and a steel serving tray.
+- **Mystery drink:** you are free to put in the wrong things. A wrong mix turns into a rainbow mystery drink:
+  the customer says something funny, you lose 5 coins for the wasted drink, and you make it again.
+- **Realistic cooking pictures:** every counter follows a painted animation, one picture per real step.
+  The drinks are made in the Black & White cup (leaves into the tea sock, hot water through it, milk or sugar
+  into the cup, pour, stir). Moving your hand moves the picture forward, so you really "cook" it.
 - One shop picture with invisible buttons on top. The counters the order needs glow softly.
 - One order ticket for the whole order: status (等候中 Pending, 製作中 Preparing, 完成 Completed),
   each item with a "go" button, the serving counter, and the Serve button.
@@ -88,6 +100,9 @@ This game brings that shop back as a calm, friendly place.
 | **No timers.** The clock moves only when you serve (30 minutes per customer). | Cooking games are often stressful. I wanted a calm game you can play slowly, on a phone, anywhere. |
 | **One big shop picture with invisible buttons on top.** | The shop looks like an illustration, not like an app. Positions are in percent, so it scales on every screen. |
 | **One order ticket for the whole order** (first version had a cloud, a mat, a bell and tabs). | Testers said there were "too many boxes" and things overlapped. One ticket shows the customer, the items, the counter and the Serve button in one place. |
+| **Hand games instead of only buttons (Cooking Mama style).** No timer, no score, no fail. (A star score was tried first and taken out: it made a calm game feel like a test.) | Tapping a button felt like filling a form. Doing the action with your hand (pulling tea, stirring curry) is more fun and teaches the real steps. Keeping it cosy fits the calm feeling of the game. The Next button stays for keyboard and screen reader players. |
+| **Mistakes are allowed, but kind.** | Blocking wrong ingredients made the drink counter feel like a form. Letting players mix freely is more fun; a small cost (5 coins) and a funny line make a mistake a moment to laugh at, not a fail screen. |
+| **Realistic step pictures instead of drawings on top.** | The old pictures were one finished scene with covers and flying icons on top. Real step-by-step paintings look calmer and show how the food is really made. The drinks now use the cup, which is how a cha chaan teng makes a single drink. |
 | **Same frame for every counter.** | Players learn the layout once. Picture on the left, step and one "Next" button on the right. |
 | **One "Next" button that does the step.** | Fewer things to look for. The hint always says what to tap. |
 | **Guided drink recipes.** Ingredients a drink does not use are blocked. | In testing I made a "mystery drink" myself and did not know why. The guide teaches the real recipe instead. |
@@ -126,6 +141,10 @@ This game brings that shop back as a calm, friendly place.
 | Unlockable sign area glowed before the sign was bought. | The tap area was always there. | The tap area only appears after unlocking. |
 | Regulars and the cat looked too small or floating. | Positions came from the old shop picture. | Measured the stools and floor in the new picture; regulars sit on the stools and the cat sits on the floor with a shadow. |
 | The day went too fast. | Each customer moved the clock 1 hour (12 a day). | Now 30 minutes (24 a day). |
+| Fish balls and siu mai showed covers and flying icons on top of the art. | The art showed the finished food, so layers had to hide it. | Replaced with one painted picture for each step; the layers are gone. |
+| The drinks went into a pot, then a saucer step, then the cup. | The first animation was made with a pot. | Rebuilt the drink counter around the cup animations: 5 steps, no saucer step. |
+| The game did not start on iPhone. | The one-file version was 15 MB, mostly pictures. | The build now makes the pictures smaller for the one file (6.6 MB). |
+| The hand games felt jumpy. | The picture jumped from one frame to the next, and the step played the animation again after the game. | Two pictures now fade into each other while you move, and the step runs at once after the game. |
 | Lock icons were painted into new scene pictures. | The pictures were made from game screenshots. | A script puts the clean locked items back and recolours them to the light. |
 
 ---
@@ -135,6 +154,8 @@ This game brings that shop back as a calm, friendly place.
 **Automated play test (Playwright).** A test bot plays full shop days:
 every order type, packing, the day summary and the next day.
 It runs on desktop (1440 × 900, 1280 × 720) and phone (390 × 844) and checks there are no errors in the console.
+
+**Hand game test.** A second bot plays every hand game with real mouse moves (drag, pull, stir, hold, tap, cut, swipe) on desktop and phone sizes, and serves the order.
 
 **Feature checks**
 
@@ -182,6 +203,7 @@ assets/js/progress.js       shop day, clock, daily goal and achievements
 assets/js/overlay.js        opening card and day summary
 assets/js/sound.js          small sound effects
 assets/js/helpers.js        small shared helpers
+assets/js/stations/gestures.js  the hand games (drag, pull, stir, hold, tap, cut, swipe)
 assets/js/stations/         one file for each counter: tea, fishball, siumai, riceroll, candy, drinks, bag (packing)
                             closeup.js = the shared counter frame, shelf.js = shared code for candy and drinks
 tools/bundle.py             builds a one-file version of the game (for sharing)
