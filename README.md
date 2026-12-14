@@ -7,6 +7,9 @@ There are no timers. Take your time, no one is rushing you.
 
 **Live game:** https://monicafeis.github.io/moncherie-snacks-shop/
 
+> **Best in Google Chrome.** The game works in all modern browsers, but the sound and music work best in Chrome.
+> In Safari the game may be silent. See [Browsers and sound](#browsers-and-sound).
+
 ---
 
 ## Contents
@@ -19,10 +22,11 @@ There are no timers. Take your time, no one is rushing you.
 6. [Testing](#testing)
 7. [Tech](#tech)
 8. [Files](#files)
-9. [Run it locally](#run-it-locally)
-10. [Deploy on GitHub Pages](#deploy-on-github-pages)
-11. [Ideas for later](#ideas-for-later)
-12. [Credits](#credits)
+9. [Browsers and sound](#browsers-and-sound)
+10. [Run it locally](#run-it-locally)
+11. [Deploy on GitHub Pages](#deploy-on-github-pages)
+12. [Ideas for later](#ideas-for-later)
+13. [Credits](#credits)
 
 ---
 
@@ -131,6 +135,7 @@ This game brings that shop back as a calm, friendly place.
 | Food could not be put back after taking it out of the package. | Taken-out food had no button to return. | Added a "Waiting to pack" row: tap to put it back. |
 | Sweets and drinks could not go in the same bag. | The sweets counter went straight to packing. | The counter now sends you to the drinks first if the bag needs both, and a bag with missing items cannot be finished. |
 | The "Next" button covered the last choices on phones. | The sticky button sat over the panel. | Added space at the bottom of the panel. |
+| No sound in Safari. | Safari only allows sound after a tap, and can keep it paused. | The sound now starts again on each tap. It works in Chrome; Safari can still block it, so the README says to use Chrome. |
 | The pinned order ticket covered the station. | The ticket was sticky on every view. | It is only pinned on the shop view now. |
 | The bell was below the screen on laptops. | The shop picture was too tall. | The shop scales so the shop and ticket fit one screen. |
 | Phone: the shop was too wide, then navbar text was cut off. | Fixed widths. | The scene fits the screen width; badges are flexible with small labels. |
@@ -210,6 +215,33 @@ tools/bundle.py             builds a one-file version of the game (for sharing)
 tools/cutout.py             cuts a drawing out of its paper background
 tools/time_scene.py         lines up a day / sunset / night picture and removes painted lock icons
 ```
+
+---
+
+## Browsers and sound
+
+| Browser | Game | Sound and music |
+| --- | --- | --- |
+| Google Chrome (Mac, Windows, Android) | ✓ | ✓ Works (tested) |
+| Microsoft Edge | ✓ | ✓ Should work (Edge is built like Chrome) |
+| Firefox | ✓ | Should work |
+| Safari on Mac | ✓ | May be silent |
+| Safari on iPhone and iPad | ✓ | May be silent |
+
+**How the sound works:** there are no sound files. The bell, pops, pouring, coins and the soft
+background music are all made in code with the Web Audio API.
+
+**Why there may be no sound:** browsers do not allow a page to play sound until the player taps or clicks.
+So the music starts after your first tap. Safari is the strictest browser: it can keep the sound
+paused even after a tap. I added code that starts the sound again on every tap, but Safari can still block it.
+
+**If there is no sound:**
+
+1. Tap or click anywhere in the game once, then wait 2 seconds.
+2. Check that the ♪ button (top right) is on.
+3. In Safari on Mac: Safari → Settings → Websites → Auto-Play → set this site to "Allow All Auto-Play".
+4. On iPhone: turn the ring switch off silent and turn the volume up.
+5. Or play in Google Chrome.
 
 ---
 
