@@ -141,15 +141,48 @@ export function updateMusic() {
 }
 
 // The music stops when the tab is hidden and comes back when you return.
-document.addEventListener('visibilitychange', () => (document.hidden ? stopMusic() : updateMusic()));
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { stopMusic(); return; }
+  // coming back: wake the sound up again if Safari paused it
+  if (ctx && ctx.state !== 'running' && madeInTap) { try { ctx.resume(); } catch (e) { /* needs a tap */ } }
+  updateMusic();
+});
 
 // Browsers (Safari and iPhone most of all) only allow sound after the player taps.
-// So on the first tap we start the sound engine and play a silent note to "unlock" it.
-// We also do this on every tap, in case the browser paused the sound again (for example after the tab was hidden).
+// Safari only counts some events as a real tap for sound: click, touchend and keydown.
+// (pointerdown is NOT one of them, so we do not use it.)
+
+// A tiny silent sound file (0.1 second of silence), made in code.
+// Playing it once on the first tap tells iPhone this page plays real sound,
+// so the game is not muted by the silent switch.
+function silentClip() {
+  const rate = 8000, n = 800;
+  const buf = new ArrayBuffer(44 + n);
+  const v = new DataView(buf);
+  const text = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  text(0, 'RIFF'); v.setUint32(4, 36 + n, true); text(8, 'WAVEfmt ');
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+  text(36, 'data'); v.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) v.setUint8(44 + i, 128);   // 128 = silence in 8-bit sound
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+let clipDone = false;
+
 function unlock() {
   // iPhone: let the game sound play even when the phone's ring switch is on silent (Safari 17+)
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older browsers */ }
-  // Safari on Mac: if the sound engine was made before any tap, it can stay "paused" forever.
+  // older iPhones: play the silent clip once, in the tap
+  if (!clipDone) {
+    clipDone = true;
+    try {
+      const el = new Audio(silentClip());
+      el.setAttribute('playsinline', '');
+      const p = el.play();
+      if (p && p.catch) p.catch(() => { clipDone = false; });   // try again on the next tap
+    } catch (e) { clipDone = false; }
+  }
+  // Safari on Mac: if the sound engine was made before a real tap, it can stay paused forever.
   // So we throw that one away and make a new one now, during the tap.
   if (ctx && !madeInTap && ctx.state !== 'running') {
     stopMusic();
@@ -165,8 +198,8 @@ function unlock() {
   src.connect(a.destination);
   src.start(0);
 }
-// Different browsers count different events as "the player tapped", so we listen to all of them.
-['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'touchstart', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+['click', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+  // also when Safari paused the sound by itself ("interrupted", for example after a phone call)
   if (!ctx || ctx.state !== 'running') unlock();
   // the music starts once the browser allows sound (resume can take a moment)
   setTimeout(updateMusic, 150);
