@@ -2,7 +2,7 @@
 import { game } from './game.js';
 import { $, toast, plus, wait, speed } from './helpers.js';
 import { loadState, saveState, clearState, freshState } from './state.js';
-import { sound } from './sound.js';
+import { sound, updateMusic } from './sound.js';
 import { isUnlocked, product, matches, pic } from './catalog.js';
 import { initGames } from './stations/gestures.js';
 import { newOrder, serve, level, checkOrder, whyWrong } from './orders.js';
@@ -388,6 +388,7 @@ async function start() {
     game.state.sound = !game.state.sound;
     renderTop();
     saveState(game.state);
+    updateMusic();   // the music follows the ♪ button
   });
 }
 
