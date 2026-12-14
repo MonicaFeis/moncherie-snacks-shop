@@ -125,9 +125,9 @@ function hintOf(s, g, step) {
     if (extra) return `Take out the ${NAMES[extra][1]}: this drink does not use it.`;
     if (miss) return `Tap <b>${NAMES[miss][0]}</b> ${NAMES[miss][1]}.`;
     const left = leftToDrop(s);
-    if (left.length > 1) return 'Put the <b>tea leaves</b> in the filter first, then the <b>coffee</b>.';
-    if (left[0] === 'coffee' && !isCoffee(s)) return 'Now put the <b>coffee</b> in the filter too.';
-    return `Now put it in the filter: <b>${isCoffee(s) ? 'Add the grounds' : 'Add the tea leaves'}</b>.`;
+    if (left.length > 1) return 'Drag the <b>tea leaves</b> in first, then the <b>coffee</b>.';
+    if (left[0] === 'coffee' && !isCoffee(s)) return 'Now drag the <b>coffee</b> in too.';
+    return `Drag the ${isCoffee(s) ? '<b>coffee</b>' : '<b>tea leaves</b>'} into the ${isCoffee(s) ? 'filter' : 'tea sock'} on the picture.`;
   }
   if (step === 1) return 'Pour the hot water into the filter.';
   if (step === 2) {
@@ -213,6 +213,11 @@ export default {
       const want = o && o.items.find(it => it.kind === 'tea');
       s.target = want ? want.recipe : 'milktea';
     }
+    // the tea leaves / coffee for the chosen drink are already out, ready to drag on the picture
+    // (鴛鴦 gets both), so there is no extra row of buttons to tap
+    if (s.target && !s.brewed && !s.brewing && !(s.drop || []).length) {
+      for (const b of ['tea', 'coffee']) s[b] = GUIDE[s.target].base.includes(b);
+    }
     const step = stepOf(s);
     const made = recipeOf(s);
     const target = product(s.target);
@@ -221,7 +226,6 @@ export default {
     const needOk = g.need.every(n => has(s, n));
     const uses = id => g.base.includes(id) || g.need.includes(id) || g.ok.includes(id);
     const flags = id => ({ need: (g.base.includes(id) || g.need.includes(id)) && !has(s, id), nope: !uses(id) && !has(s, id) });
-    const ing = (act, img, zh, en, extra = {}) => choice({ act, img, zh, en, active: has(s, act), ...flags(act), ...extra });
     let controls = '';
     if (step === 0) {
       const drinks = RECIPES.map(id => {
@@ -232,9 +236,7 @@ export default {
         return `<button class="mini drinkcard${id === s.target ? ' on' : ''}" data-act="target:${id}" ${ok ? '' : 'disabled'}>
           <img src="${pic(cup)}" alt=""><span>${p.zh}<small>${ok ? esc(p.en) : `未解鎖 · ${p.cost}`}</small></span></button>`;
       }).join('');
-      controls = `<div class="wb-group"><p class="wb-label ribbon">飲品 · Drink</p><div class="mini-row drinks">${drinks}</div></div>
-        <div class="wb-group"><p class="wb-label ribbon">${isCoffee(s) ? '放入隔袋 · Into the filter' : '放入茶袋 · Into the tea sock'}</p><div class="ch-row">
-          ${ing('tea', 'tile-leaves.jpg', '紅茶葉', 'Tea leaves', { on: !s.brewing })}${ing('coffee', 'tile-coffee.jpg', '咖啡粉', 'Coffee', { on: !s.brewing })}</div></div>`;
+      controls = `<div class="wb-group"><p class="wb-label ribbon">飲品 · Drink</p><div class="mini-row drinks">${drinks}</div></div>`;
     }
     // step 4: milk, condensed milk and sugar are bubbles on the picture (see picks below)
     let nextBase = { ...NEXT[step], ...(isCoffee(s) && COFFEE_NEXT[NEXT[step].act] ? COFFEE_NEXT[NEXT[step].act] : {}) };
@@ -262,7 +264,8 @@ export default {
       sign: 'icon-teacup.jpg', signAlt: '咖啡奶茶檔 Coffee and Milk Tea Counter', signText: ['咖啡奶茶檔', 'Coffee & Milk Tea'],
       steps: (isCoffee(s) ? COFFEE_STEPS : STEPS).map(([zh, en], i) => (i === 0 && s.target === 'yuenyeung' ? ['落茶葉同咖啡粉', 'Put in the tea leaves and coffee'] : [zh, en])), step, picture: stage(s, step),
       want: `${target.zh} ${esc(target.en)} · ${RECIPE_HINT[s.target]}`, hint, controls, next, busy: s.brewing || s.pulling || !!s.frame,
-      more: { zh: '食譜', en: 'Recipe and how it is made', html: `${card}<img class="tv-guide-img1" src="${pic('recipe-process.jpg')}" alt="1 Brew strong tea, 2 add milk, 3 mix, 4 Hong Kong milk tea">` },
+      hideOff: step === 0,   // step 1 is done on the picture, so no grey button
+      more: null && { zh: '食譜', en: 'Recipe and how it is made', html: `${card}<img class="tv-guide-img1" src="${pic('recipe-process.jpg')}" alt="1 Brew strong tea, 2 add milk, 3 mix, 4 Hong Kong milk tea">` },
       reset: ['重做', 'Reset'], banner: true,
       recipe: [`${target.zh}：${RECIPE_ZH[s.target]}`, `${target.en}: ${RECIPE_HINT[s.target]}`],
       // milk, condensed milk and sugar as round bubbles on the picture (the only place to add them;

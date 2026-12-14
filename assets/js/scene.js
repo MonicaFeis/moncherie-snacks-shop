@@ -105,6 +105,12 @@ function lineState(it, done) {
 }
 
 // The order ticket on the right: the customer, each item with one button, the counter and Serve.
+// Split "中文 English" into a Chinese line and a smaller English line, so long orders stay easy to read.
+function nameLines(label) {
+  const m = label.match(/^(.*?[^\x00-\x7f])\s+([A-Za-z].*)$/);
+  return m ? `<b class="tk-zh">${esc(m[1])}</b><small class="tk-en">${esc(m[2])}</small>` : esc(label);
+}
+
 export function renderTicket(thanks) {
   const box = $('#ticket');
   const s = game.state;
@@ -133,7 +139,7 @@ export function renderTicket(thanks) {
     // something of this kind is on the counter but it is not right: say why
     const why = r.dish < 0 ? whyWrong(r.item, usedParts) : null;
     const warn = why ? `<span class="tk-warn" role="alert">${esc(why[0])}<small>${esc(why[1])} 撳 × 拎走再整 · Tap × to take it off and redo.</small></span>` : '';
-    return `<li class="${r.dish > -1 ? 'done' : ''}${why ? ' wrong' : ''}"><img src="${itemPic(r.item)}" alt=""><span class="tk-name">${esc(itemLabel(r.item))}${warn}</span>
+    return `<li class="${r.dish > -1 ? 'done' : ''}${why ? ' wrong' : ''}"><img src="${itemPic(r.item)}" alt=""><span class="tk-name">${nameLines(itemLabel(r.item))}${warn}</span>
       ${ls.tag ? `<img class="tk-tick pic" src="${pic('tick.webp')}" alt="Done">` : `<button class="tk-go" data-go="${ls.go}">${ls.btn[0]}<small>${ls.btn[1]}</small></button>`}</li>`;
   }).join('');
   const counter = game.counter.map((d, i) => `<span class="tk-dish${okIdx.has(i) ? ' ok' : ' extra'}" title="${esc(dishLabel(d))}">

@@ -46,6 +46,23 @@ function noise(len = .4, vol = .05) {
   src.start();
 }
 
+// Browsers (Safari and iPhone most of all) only allow sound after the player taps.
+// So on the first tap we start the sound engine and play a silent note to "unlock" it.
+// We also do this on every tap, in case the browser paused the sound again (for example after the tab was hidden).
+function unlock() {
+  // iPhone: let the game sound play even when the phone's ring switch is on silent (Safari 17+)
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older browsers */ }
+  const a = audio();
+  if (!a) return;
+  const src = a.createBufferSource();
+  src.buffer = a.createBuffer(1, 1, 22050);
+  src.connect(a.destination);
+  src.start(0);
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+  if (!ctx || ctx.state !== 'running') unlock();
+}, { capture: true, passive: true }));
+
 const sounds = {
   bell: () => { tone(1568, 0, 1.2, 'sine', .14); tone(2093, .02, .9, 'sine', .06); },
   pop: () => tone(660, 0, .12, 'triangle', .1),

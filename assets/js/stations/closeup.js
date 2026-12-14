@@ -53,7 +53,7 @@ export function bench(o) {
         ${track}
         ${o.ready ? `<p class="wb-ready"><img src="${pic('tick.webp')}" alt=""><span><b>${o.ready[0]}</b><small>${o.ready[1]}</small></span></p>` : ''}
         ${o.controls ? `<div class="wb-controls">${o.controls}</div>` : ''}
-        ${nx ? `<button class="wb-next${game && !o.keepNext ? ' alt' : ''}" data-act="${nx.act}" ${game ? 'data-game="1"' : ''} ${nx.on !== false && !o.busy ? '' : 'disabled'}>
+        ${nx ? `<button class="wb-next${game && !o.keepNext ? ' alt' : ''}${o.hideOff ? ' hide-off' : ''}" data-act="${nx.act}" ${game ? 'data-game="1"' : ''} ${nx.on !== false && !o.busy ? '' : 'disabled'}>
           ${nx.img && (!game || o.keepNext) ? `<img src="${pic(nx.img)}" alt="">` : ''}${game && !o.keepNext ? '<span>幫我做 · Do it for me</span>' : `<span><b>${nx.zh}</b><small>${nx.en}</small></span><i aria-hidden="true">›</i>`}</button>` : ''}
         ${o.recipe ? `<p class="wb-recipe"><span class="wb-book" aria-hidden="true"></span><b>食譜</b> Recipe<span class="wb-rline">${o.recipe[0]}<small>${o.recipe[1]}</small></span></p>` : ''}
         ${o.more ? `<details class="wb-more"><summary>${o.more.zh} <span>${o.more.en}</span></summary>${o.more.html}</details>` : ''}
