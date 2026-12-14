@@ -6,6 +6,8 @@ let ctx = null;
 let fxOut = null;     // all the effects go through here (one volume knob)
 let musicOut = null;  // the music goes through here (a softer volume knob)
 
+let madeInTap = false;   // Safari only lets sound play if the engine was made during a tap
+
 function audio() {
   if (!ctx) {
     const AC = window.AudioContext || window.webkitAudioContext;
@@ -17,6 +19,8 @@ function audio() {
     musicOut = ctx.createGain();
     musicOut.gain.value = 0;  // starts silent, then fades in
     musicOut.connect(ctx.destination);
+    // when the browser lets the sound start, start the music too
+    ctx.onstatechange = () => { if (ctx && ctx.state === 'running') updateMusic(); };
   }
   if (ctx.state === 'suspended') ctx.resume();
   return ctx;
@@ -145,14 +149,24 @@ document.addEventListener('visibilitychange', () => (document.hidden ? stopMusic
 function unlock() {
   // iPhone: let the game sound play even when the phone's ring switch is on silent (Safari 17+)
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* older browsers */ }
+  // Safari on Mac: if the sound engine was made before any tap, it can stay "paused" forever.
+  // So we throw that one away and make a new one now, during the tap.
+  if (ctx && !madeInTap && ctx.state !== 'running') {
+    stopMusic();
+    try { ctx.close(); } catch (e) { /* already closed */ }
+    ctx = null;
+  }
   const a = audio();
   if (!a) return;
+  madeInTap = true;
+  try { a.resume(); } catch (e) { /* older browsers */ }
   const src = a.createBufferSource();
   src.buffer = a.createBuffer(1, 1, 22050);
   src.connect(a.destination);
   src.start(0);
 }
-['pointerdown', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+// Different browsers count different events as "the player tapped", so we listen to all of them.
+['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'touchstart', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
   if (!ctx || ctx.state !== 'running') unlock();
   // the music starts once the browser allows sound (resume can take a moment)
   setTimeout(updateMusic, 150);
