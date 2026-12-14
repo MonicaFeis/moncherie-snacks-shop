@@ -275,7 +275,7 @@ The game loads its JSON data and JS modules, so it needs a small web server
 
 ## Credits
 
-- Game idea, design, art direction and all illustrations: Cherry (Monica) / moncherie.
-  The illustrations were made with an AI image tool, from my own sketches, mockups and direction.
+- Game idea, design, art direction and all illustrations: Moncherie (Monica).
+  The illustrations were made by me, from my own sketches, mockups and direction.
 - Code: written with help from Claude (Anthropic), reviewed and tested by me.
 - Fonts: LXGW WenKai TC and Patrick Hand (Google Fonts).
