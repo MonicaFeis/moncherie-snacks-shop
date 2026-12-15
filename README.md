@@ -84,9 +84,9 @@ This game brings that shop back as a calm, friendly place.
 - Step-by-step processes with animations:
   - **Milk tea:** tea leaves into the sock, hot water, pull the sock 3 times, pour into the cup, milk and sugar, stir
   - **Coffee:** coffee into the filter, hot water, pull 2 times, pour, milk or sugar if you like, stir
-  - **Curry fish balls:** fish balls into the pot, pour curry with the ladle, stir 3 times, chilli oil yes or no
-  - **Fish siu mai:** siu mai fly into the bamboo steamer, steam, then soy sauce (default) and chilli oil (extra)
-  - **Rice rolls:** batter, steam, roll, cut 2 times, then any mix of 4 sauces (a painted plate for every mix)
+  - **Curry fish balls:** fish balls into the pot, pour curry with the ladle, stir 3 times, chilli oil yes or no (yes: tilt the spoon to drizzle it)
+  - **Fish siu mai:** siu mai into the bamboo steamer, steam, tilt the soy sauce bottle to pour, then chilli oil yes or no (yes: tilt the spoon)
+  - **Rice rolls:** batter, steam, roll, cut 2 times, then any mix of 4 sauces: tap a sauce, then tilt its little bowl to pour it (a painted plate for every mix)
 - When you pick a drink, the right tea leaves or coffee are already on the picture (鴛鴦 gets both)
 - Packing follows real snack-shop rules. Only the packages that fit are shown:
 
@@ -151,6 +151,7 @@ This game brings that shop back as a calm, friendly place.
 | No sound in Safari. | Safari only allows sound after a tap, and can keep it paused. | The sound now starts again on each tap. It works in Chrome; Safari can still block it, so the README says to use Chrome. |
 | The counter screens were too long on phones and desktop. | The picture, a big tray, a long list of buttons and tips were all stacked. | The picture is the menu now, the tray is one short row, and on desktop the panel scrolls inside the screen. |
 | After an update, the live game still showed the old version. | The browser kept old copies of the JS and CSS files. | `tools/version.py` adds a version number to every file (with an import map for the JS modules), so the browser loads the new files. |
+| The browser tab showed a grey letter instead of the shop logo. | The page had no tab icon (favicon). | Added `favicon.ico` with the girl and the cat from the logo, and a full-logo icon for the phone home screen. |
 | The pinned order ticket covered the station. | The ticket was sticky on every view. | It is only pinned on the shop view now. |
 | The bell was below the screen on laptops. | The shop picture was too tall. | The shop scales so the shop and ticket fit one screen. |
 | Phone: the shop was too wide, then navbar text was cut off. | Fixed widths. | The scene fits the screen width; badges are flexible with small labels. |

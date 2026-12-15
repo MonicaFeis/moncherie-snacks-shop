@@ -1,7 +1,7 @@
 // Fish Siu Mai counter (魚肉燒賣檔).
 // Place the siu mai in the bamboo steamer → lid on (it steams by itself) → lift the lid →
 // take them out with tongs →
-// soy sauce goes on by default, chilli oil is extra (like the rice roll sauces) → packing.
+// pour the soy sauce (every plate) → chilli oil yes or no (yes: pour it with the spoon) → packing.
 import { pic } from '../catalog.js';
 import { wait } from '../helpers.js';
 import { bench } from './closeup.js';
@@ -53,7 +53,7 @@ export default {
   fullView: true,
 
   fresh() {
-    return { pcs: 5, frame: null, placed: false, placing: false, lid: false, steamed: false, steaming: false, opened: false, taken: false, sauces: [], chilliChosen: false };
+    return { pcs: 5, frame: null, placed: false, placing: false, lid: false, steamed: false, steaming: false, opened: false, taken: false, sauces: [], chilliChosen: false, wantChilli: false };
   },
 
   render(s, ctx) {
@@ -68,7 +68,6 @@ export default {
     const picture = `<div class="tv-stage sm-stage${s.steaming ? ' simmering' : ''}">
       ${done ? `<img class="tv-art sm-frame" src="${pic(scene || plateImg(s.sauces))}" alt="${scene ? sceneAlt : 'A plate of hot fish siu mai'}">`
         : `<img class="tv-art sm-frame sm-new" src="${pic(F(f))}" alt="${ALT[f]}">`}
-      ${done && step === 4 ? `<img class="fb-jar" src="${pic('soy-bottle.jpg')}" alt="A bottle of soy sauce">` : ''}
     </div>`;
     const next = [
       { act: 'place', zh: '放入蒸籠', en: 'Place in the steamer', img: 'sm-g2.jpg', game: { type: 'drag', img: 'sm-one.webp', at: [50, 42], frames: [F(0), F(1), F(2)] } },
@@ -76,8 +75,14 @@ export default {
         : { act: 'lid', zh: '冚蓋', en: 'Put the lid on', img: 'sm-g3.jpg', game: { type: 'swipedown', tip: ['向下掃，冚蓋', 'Swipe down to put the lid on'], frames: [F(2), F(3), F(4)] } },
       { act: 'open', zh: '開蓋', en: 'Lift the lid', img: 'sm-g3.jpg', game: { type: 'swipeup', tip: ['向上掃，開蓋', 'Swipe up to lift the lid'], frames: [F(5), F(6), F(7)] } },
       { act: 'take', zh: '夾出', en: 'Take them out', img: 'sm-one.webp', game: { type: 'tap', taps: 1, at: [70, 45], tip: ['撳一下，用夾夾出', 'Tap to take them out with tongs'], frames: [F(7), F(8)] } },
-      { act: 'sauce:soy', zh: '加豉油', en: 'Add soy sauce', img: 'soy-bottle.jpg', on: false },
-      { act: 'toPack', zh: '拎去包裝', en: 'Take to packing', img: 'bowl-siumai.webp', on: s.chilliChosen }
+      // pour the soy sauce yourself: tilt the bottle over the siu mai
+      { act: 'sauce:soy', zh: '加豉油', en: 'Add soy sauce', img: 'soy-bottle.jpg',
+        game: { type: 'pour', tool: 'soy', at: [46, 60], tip: ['拎起豉油樽，傾斜淋落去', 'Tilt the bottle to pour the soy sauce'], frames: [plateImg([]), plateImg(['soy'])] } },
+      // chilli oil: after "yes", tilt the spoon to drizzle it on. After "no", go to packing.
+      s.wantChilli && !s.chilliChosen
+        ? { act: 'chilli:pour', zh: '加辣油', en: 'Add chilli oil', img: 'chilli-spoon.jpg',
+          game: { type: 'pour', tool: 'chilli', at: [46, 60], tip: ['拎起匙羹，傾斜淋辣油', 'Tilt the spoon to drizzle the chilli oil'], frames: [plateImg(['soy']), plateImg(['soy', 'chilli'])] } }
+        : { act: 'toPack', zh: '拎去包裝', en: 'Take to packing', img: 'bowl-siumai.webp', on: s.chilliChosen }
     ][step];
     const hint = ['放入竹蒸籠。Put them in the bamboo steamer.',
       s.lid ? '蒸緊，等一陣就熟。Steaming, just wait a moment.' : '冚好個蓋就會蒸。Put the lid on and it steams.',
@@ -89,8 +94,7 @@ export default {
       want: want ? [want.serve ? `${want.serve === 'cup' ? '紙碗' : '串'} · ${want.serve === 'cup' ? 'paper bowl' : 'on a stick'}` : '',
         want.sauces ? (want.sauces.length ? want.sauces.map(id => SAUCES.find(x => x[0] === id)[1]).join('、') + ' · ' + want.sauces.map(id => SAUCES.find(x => x[0] === id)[2].toLowerCase()).join(' + ') : '唔要醬 · no sauce') : ''].filter(Boolean).join(' · ') : '',
       // big buttons on the picture: first "add soy sauce", then "add chilli oil?" yes or no
-      picks: step === 4 ? [{ act: 'sauce:soy', img: 'soy-bottle.jpg', zh: '加豉油', en: 'Add soy sauce' }]
-        : step === 5 ? [{ act: 'chilli:yes', img: 'chilli-spoon.jpg', zh: '加辣油', en: 'Add chilli oil', active: s.chilliChosen && s.sauces.includes('chilli') },
+      picks: step === 5 && !s.wantChilli ? [{ act: 'chilli:yes', img: 'chilli-spoon.jpg', zh: '加辣油', en: 'Add chilli oil', active: s.chilliChosen && s.sauces.includes('chilli') },
           { act: 'chilli:no', zh: '唔加辣油', en: 'No chilli oil', active: s.chilliChosen && !s.sauces.includes('chilli') }] : null,
       picksWide: true,
       next, busy: s.steaming || s.placing || s.frame != null
@@ -125,8 +129,9 @@ export default {
       s.placing = false; s.frame = null; s.placed = true;
     }
     if (act === 'sauce:soy') { if (!s.sauces.includes('soy')) s.sauces = [...s.sauces, 'soy']; ctx.sound('pour'); }
-    if (act === 'chilli:yes') { s.chilliChosen = true; if (!s.sauces.includes('chilli')) s.sauces = [...s.sauces, 'chilli']; ctx.sound('pour'); }
-    if (act === 'chilli:no') { s.chilliChosen = true; s.sauces = s.sauces.filter(x => x !== 'chilli'); ctx.sound('click'); }
+    if (act === 'chilli:yes') { s.wantChilli = true; ctx.sound('click'); }   // next: pour it on with the spoon
+    if (act === 'chilli:pour') { s.chilliChosen = true; if (!s.sauces.includes('chilli')) s.sauces = [...s.sauces, 'chilli']; ctx.sound('pour'); }
+    if (act === 'chilli:no') { s.chilliChosen = true; s.wantChilli = false; s.sauces = s.sauces.filter(x => x !== 'chilli'); ctx.sound('click'); }
     if (act === 'lid') {
       s.lid = true; ctx.sound('pop');
       // the steam starts after this step is drawn (so it always plays, even after the hand game)

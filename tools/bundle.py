@@ -70,6 +70,11 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'assets/images'))):
 
 html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 css = open(os.path.join(ROOT, 'assets/css/style.css'), encoding='utf-8').read()
+# the tab icon: put the small picture right inside the file
+fav = base64.b64encode(open(os.path.join(ROOT, 'assets/images/favicon-32.png'), 'rb').read()).decode()
+html = re.sub(r'\s*<link rel="icon" href="favicon\.ico" sizes="any">', '', html)
+html = html.replace('href="assets/images/favicon-32.png"', f'href="data:image/png;base64,{fav}"')
+html = re.sub(r'\s*<link rel="apple-touch-icon"[^>]*>', '', html)
 # the version numbers and the import map (from tools/version.py) are not needed in the one-file game
 html = re.sub(r'\s*<!-- version start.*?<!-- version end -->', '', html, flags=re.S)
 html = re.sub(r'<link rel="stylesheet" href="assets/css/style\.css(\?v=\w+)?">', lambda m: f'<style>\n{css}\n</style>', html)

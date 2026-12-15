@@ -35,7 +35,6 @@ const FRAME_ALT = ['An empty steaming tray on the stove', 'Rice batter poured in
   'The rice sheet rolled up', 'Cutting the roll with scissors', 'Plain rice rolls on a plate',
   'Pouring soy sauce on the rice rolls', 'Pouring sweet sauce on the rice rolls', 'Pouring sesame sauce on the rice rolls'];
 const F = n => `rr-r${n}.webp`;
-const POUR = { soy: 6, sweet: 7, sesamesauce: 8 };   // the picture of each sauce being poured on
 
 function frameOf(s) {
   if (s.frame != null) return s.frame; // a frame of a short animation
@@ -75,7 +74,7 @@ export default {
   fullView: true,
 
   fresh() {
-    return { batter: false, steaming: false, steamed: false, rolled: false, cuts: 0, cutting: false, frame: null, sauces: [], saucesDone: false };
+    return { batter: false, steaming: false, steamed: false, rolled: false, cuts: 0, cutting: false, frame: null, sauces: [], pouring: null, saucesDone: false };
   },
 
   render(s, ctx) {
@@ -91,7 +90,13 @@ export default {
       { act: 'batter', zh: '倒入米漿', en: 'Pour the batter', img: 'rr-p1.jpg', game: { type: 'pour', at: [45, 55], tip: ['拎起壺，向左傾倒米漿', 'Tilt the jug to pour the batter'], frames: [F(0), F(1), F(2)] } },
       { act: 'roll', zh: '捲起', en: 'Lift and roll', img: 'rr-p3.jpg', game: { type: 'swipeup', frames: [F(2), F(3)] } },
       { act: 'cut', zh: `剪件 (${s.cuts}/${CUTS})`, en: `Cut (${s.cuts}/${CUTS})`, game: { type: 'cut', line: s.cuts ? 62 : 38, frames: [F(3), F(4)] } },
-      { act: 'serve', zh: '拎去包裝', en: 'Take to packing', img: 'bowl-riceroll.webp' }
+      // a sauce was picked: tilt its little bowl to pour it over the rolls (the plate picture changes as you pour)
+      s.pouring
+        ? { act: 'sauce:pour', zh: `加${SAUCES.find(x => x[0] === s.pouring)[1]}`, en: `Add ${SAUCES.find(x => x[0] === s.pouring)[2].toLowerCase()}`, img: `rr-${s.pouring}.jpg`,
+          game: { type: 'pour', tool: `rr-${s.pouring}`, at: [48, 62],
+            tip: s.pouring === 'sesame' ? ['拎起碗，傾斜灑芝麻', 'Tilt the bowl to sprinkle the sesame'] : ['拎起碗，傾斜淋醬', 'Tilt the bowl to pour the sauce'],
+            frames: [plateOf(s.sauces), plateOf([...s.sauces, s.pouring])] } }
+        : { act: 'serve', zh: '拎去包裝', en: 'Take to packing', img: 'bowl-riceroll.webp' }
     ][step];
     const hint = ['米漿倒落蒸盤，蒸熟成腸粉皮。Pour the batter; it steams into a soft rice sheet.',
       '剷起捲好。Lift the sheet and roll it up.', `沿虛線向下劃，剪 ${CUTS} 下。Swipe down the line to cut it ${CUTS} times.`,
@@ -103,7 +108,7 @@ export default {
       want: want && want.sauces ? want.sauces.map(x => SAUCES.find(y => y[0] === x)).map(([, zh, en]) => `${zh} ${en}`).join(' · ') : '',
       // (the sauces are bubbles on the picture, so no list in the panel)
       // the sauces as round bubbles on the picture too
-      picks: step === 3 ? SAUCES.map(([id, zh, en]) => ({ act: `sauce:${id}`, img: `rr-${id}.jpg`, zh, en, active: s.sauces.includes(id), on: s.frame == null })) : null
+      picks: step === 3 && !s.pouring ? SAUCES.map(([id, zh, en]) => ({ act: `sauce:${id}`, img: `rr-${id}.jpg`, zh, en, active: s.sauces.includes(id), on: s.frame == null })) : null
     });
   },
 
@@ -131,15 +136,22 @@ export default {
     }
     if (act.startsWith('sauce:')) {
       const id = act.slice(6);
-      const adding = !s.sauces.includes(id);
-      if (adding && POUR[id]) {
-        // play: the sauce bottle pours over the rolls
-        s.frame = POUR[id]; ctx.redraw(); ctx.sound('pour');
-        await wait(600);
-        s.frame = null;
+      if (id === 'pour') {
+        // the pour game is done: the sauce is on the rolls
+        s.sauces = [...s.sauces, s.pouring];
+        s.pouring = null;
+        ctx.sound('pop');
+        return;
       }
-      s.sauces = adding ? [...s.sauces, id] : s.sauces.filter(x => x !== id);
-      ctx.sound('pop');
+      if (s.sauces.includes(id)) {
+        // tap a sauce that is already on to take it off again
+        s.sauces = s.sauces.filter(x => x !== id);
+        ctx.sound('click');
+        return;
+      }
+      // a new sauce: next the player pours it with the hand game
+      s.pouring = id;
+      ctx.sound('click');
 
     }
     if (act === 'saucesDone') { s.saucesDone = true; ctx.sound('click'); }

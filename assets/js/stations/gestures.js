@@ -60,13 +60,21 @@ export function gameLayer(g) {
   if (g.type === 'pour') {
     // Cherry's painted tools: the ladle (curry), the hot water pot (filter), the jugs of tea / coffee (into the cup), the batter jug
     const tool = g.tool || 'jug';
-    const src = pic({ ladle: 'ladle.webp', hotpot: 'hotpot.webp', 'jug-tea': 'jug-tea.webp', 'jug-coffee': 'jug-coffee.webp', 'jug-black': 'jug-black.webp' }[tool] || 'jug.webp');
+    const src = pic({ ladle: 'ladle.webp', hotpot: 'hotpot.webp', 'jug-tea': 'jug-tea.webp', 'jug-coffee': 'jug-coffee.webp', 'jug-black': 'jug-black.webp',
+      // Cherry's sauces: the soy sauce bottle, a spoon of chilli oil, and the 4 small bowls of rice roll sauce
+      soy: 'pour-soy.webp', chilli: 'pour-chilli.webp',
+      'rr-soy': 'pour-rr-soy.webp', 'rr-sweet': 'pour-rr-sweet.webp', 'rr-sesamesauce': 'pour-rr-sesamesauce.webp', 'rr-sesame': 'pour-rr-sesame.webp' }[tool] || 'jug.webp');
+    // sauces: a thin stream of sauce falls onto the food while you tilt (its colour matches the sauce)
+    const SAUCE_COLOUR = { soy: '#3a1d0c', chilli: '#c8321b', 'rr-soy': '#3a1d0c', 'rr-sweet': '#b8331f', 'rr-sesamesauce': '#c99a52', 'rr-sesame': '#f1dc9c' };
+    const drizzle = SAUCE_COLOUR[tool] ? `<span class="mg-drizzle${tool === 'rr-sesame' ? ' seeds' : ''}" style="left:${x}%;top:${y}%;--c:${SAUCE_COLOUR[tool]}"></span>` : '';
     // the ladle is three layers: the empty ladle (one sprite you move), the curry inside it (gets less as you pour)
     // and the stream of curry that flows out while it is tilted
     const body = tool === 'ladle'
       ? `<img src="${pic('ladle-empty.webp')}" alt=""><img class="ladle-sauce" src="${pic('ladle-sauce.webp')}" alt=""><img class="ladle-stream" src="${pic('ladle-stream.webp')}" alt="">`
       : `<img src="${src}" alt="">`;
-    parts = `<span class="mg-jug ${tool}" style="left:${x + 16}%;top:${y - 22}%">${body}<i class="mg-tilt">↶</i></span>
+    const sauce = SAUCE_COLOUR[tool] ? ' sauce' : '';
+    // a sauce tool waits closer, so its lip is right above the food where the stream falls
+    parts = `${drizzle}<span class="mg-jug ${tool}${sauce}" style="left:${x + (sauce ? 9 : 16)}%;top:${y - (sauce ? 30 : 22)}%">${body}<i class="mg-tilt">↶</i></span>
       <span class="mg-bar"><b></b></span>`;
   }
   // tap: Cherry's painted hand shows where to tap (or the food picture, if the step has one)
@@ -249,6 +257,7 @@ const PLAY = {
         if (el._tilt > 0.45) el._v = Math.min(1, el._v + dt / 1500 * (0.4 + el._tilt));
         bar.style.width = `${el._v * 100}%`;
         jug.classList.toggle('flowing', el._tilt > 0.45 && el._v < 1);
+        el.classList.toggle('flowing', el._tilt > 0.45 && el._v < 1);   // shows the sauce stream
         // less curry in the ladle as it pours out
         if (sauce) sauce.style.transform = `scale(${Math.max(0, 1 - el._v * 0.9)})`, sauce.style.opacity = String(1 - el._v);
         if (el._v >= 1 && el._home) {
@@ -278,6 +287,7 @@ const PLAY = {
       el._tilt = 0;
       const jug = el.querySelector('.mg-jug');
       jug.classList.remove('held', 'flowing');
+      el.classList.remove('flowing');
       jug.style.setProperty('--tilt', '0deg');
       if (el._home) Object.assign(jug.style, el._home);   // let go: the ladle goes back to its place
       return false;

@@ -1774,3 +1774,25 @@ body.bot .wb-next.alt { display: block; }
   .dk-tag { font-size: 8.5px; border-radius: 5px; padding: 1px 0 2px; }
   .dk-tag b { font-size: 9.5px; }
 }
+
+/* Sauces you pour yourself: the soy sauce bottle, the chilli oil spoon and the rice roll sauce bowls */
+.mg-jug.sauce { width: min(20vw, 110px); }
+.mg-jug.rr-soy, .mg-jug.rr-sweet, .mg-jug.rr-sesamesauce, .mg-jug.rr-sesame { width: min(26vw, 140px); }
+.mg-jug.chilli { width: min(24vw, 130px); }
+/* the stream of sauce: falls from above onto the food while the tool is tilted */
+.mg-drizzle {
+  position: absolute; width: 7px; height: 26%; transform: translate(-50%, -100%); border-radius: 4px;
+  background: linear-gradient(to bottom, transparent, var(--c) 30%, var(--c));
+  opacity: 0; transition: opacity .15s; pointer-events: none; z-index: 2;
+}
+.mg-drizzle::after {   /* a little puddle where it lands */
+  content: ''; position: absolute; left: 50%; bottom: -6px; width: 34px; height: 12px; transform: translateX(-50%);
+  border-radius: 50%; background: var(--c); opacity: .75;
+}
+.mg-drizzle.seeds { width: 26px; background: radial-gradient(circle, var(--c) 2px, transparent 3px) 0 0 / 9px 11px; }
+.mg-drizzle.seeds::after { display: none; }
+.mg.flowing .mg-drizzle { opacity: 1; animation: mg-drip .3s linear infinite; }
+@keyframes mg-drip { 50% { width: 5px; } }
+.mg.flowing .mg-drizzle.seeds { animation: mg-seeds .35s linear infinite; }
+@keyframes mg-seeds { to { background-position: 0 11px; } }
+@media (prefers-reduced-motion: reduce) { .mg.flowing .mg-drizzle { animation: none; } }
