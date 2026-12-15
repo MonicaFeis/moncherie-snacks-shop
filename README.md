@@ -1,685 +1,307 @@
-# moncherie corner 車厘小角
+# Moncherie Snacks Shop 車記小食店
 
-![moncherie corner home page](docs/screenshots/feature-home.png)
+A cosy browser game about a small Hong Kong street snack shop in the 1980s.
+You make milk tea and coffee, cook curry fish balls, steam fish siu mai and rice rolls,
+and pack sweets and bottled drinks for your customers.
+There are no timers. Take your time, no one is rushing you.
 
-**moncherie corner** is a small online shop for my own hand-drawn art, in the style of a 1960s Hong Kong cha chaan teng (茶餐廳). Customers can buy digital sticker sets, postcards, website art, and order a custom portrait drawn by hand.
+**Live game:** https://monicafeis.github.io/moncherie-snacks-shop/
 
-- **Live site:** [moncherie-corner-d07b8510a19e.herokuapp.com](https://moncherie-corner-d07b8510a19e.herokuapp.com/)
-- **GitHub:** [github.com/MonicaFeis/moncherie-corner](https://github.com/MonicaFeis/moncherie-corner)
-
-> Payments use Stripe in **test mode**. No real money is taken.
-> Test card: `4242 4242 4242 4242`, any future date, any CVC, any postcode.
+> **Best in Google Chrome.** The game works in all modern browsers, but the sound and music work best in Chrome.
+> In Safari the game may be silent. See [Browsers and sound](#browsers-and-sound).
 
 ---
 
 ## Contents
 
-1. [Purpose and value](#purpose-and-value)
-2. [User experience (UX)](#user-experience-ux)
+1. [Concept](#concept)
+2. [How to play](#how-to-play)
 3. [Features](#features)
-4. [Data model](#data-model)
-5. [Project structure](#project-structure)
-6. [Security and permissions](#security-and-permissions)
-7. [Testing](#testing)
-8. [Bugs fixed](#bugs-fixed)
-9. [Deployment](#deployment)
-10. [Technologies](#technologies)
-11. [Credits](#credits)
+4. [Design decisions](#design-decisions)
+5. [Bugs and fixes](#bugs-and-fixes)
+6. [Testing](#testing)
+7. [Tech](#tech)
+8. [Files](#files)
+9. [Browsers and sound](#browsers-and-sound)
+10. [Run it locally](#run-it-locally)
+11. [Deploy on GitHub Pages](#deploy-on-github-pages)
+12. [Ideas for later](#ideas-for-later)
+13. [Credits](#credits)
 
 ---
 
-## Purpose and value
+## Concept
 
-I am an illustrator and designer from Hong Kong, based in Germany. I draw stickers, postcards and portraits under the name **moncherie**. Before this project, I had no place where people could buy my work directly.
+I grew up in Hong Kong. Small street snack shops (小食店) were part of everyday life:
+curry fish balls on a stick, rice rolls with sweet sauce, milk tea in a Black & White cup,
+sweets in big glass jars, glass bottles of Vitasoy.
+Many of these shops are gone now.
 
-moncherie corner is that place. It is a real shop with real products:
+This game brings that shop back as a calm, friendly place.
 
-| Product | What the customer gets |
-|---|---|
-| **Sticker sets** | A ZIP file with transparent PNG stickers, to download right after payment |
-| **Postcards** | A print-ready file to download, **or** a real A6 postcard posted to them |
-| **Website art** | Tile patterns and retro frames for their own website, to download |
-| **Custom portraits** | A portrait drawn by hand from their photos, as a file or a printed A4 posted to them |
+**Goals**
 
-**Who it is for**
+- **Cosy, not stressful.** No countdown and no angry customers. The clock only moves when you serve someone.
+- **Learn by doing.** Each food is made step by step, close to the real way (for example, milk tea is pulled through a tea sock 3 times).
+- **Bilingual.** All text is in Cantonese and English, with real Hong Kong food names (茶走, 鴛鴦, 燒賣).
+- **My own visual style.** Coloured-pencil illustrations, a 1980s Hong Kong colour palette (shop green, red and cream, gold lines).
+- **Works everywhere.** Desktop and phone, no install, no framework.
 
-- People from Hong Kong (in Hong Kong or abroad) who like the old cha chaan teng feeling
-- People in Germany who like hand-drawn, cosy designs (Christmas, German bakery)
-- Small website owners who want original background patterns
-- Families and pet owners who want a personal portrait as a gift
-
-**Why customers register:** an account keeps their orders and downloads in one place. They can download their files again for 30 days, follow a printed order, send photos for a portrait, and write reviews for things they bought.
-
-The whole shop is **bilingual**: Cantonese (繁體中文) and English, because many of my customers read both.
+**Target players:** casual players, people who miss old Hong Kong, and people curious about Hong Kong food.
 
 ---
 
-## User experience (UX)
+## How to play
 
-### User stories
-
-All user stories, with their MoSCoW priority (Must, Should, Could, Won't) and acceptance criteria, are in **[docs/USER_STORIES.md](docs/USER_STORIES.md)**.
-
-The project was built in small steps, so there was always a shop that worked from start to finish:
-
-1. **MVP (all Must stories):** accounts, browsing, bag, Stripe checkout, downloads, owner product pages, deployment
-2. **Should, step 1:** printed products with stock and shipping, owner order pages, Stripe success and failure messages
-3. **Should, step 2:** custom portraits (versions, people and pets, photo upload, delivery)
-4. **Should, step 3:** emails, reviews, the featured carousel and the friendly shop sign pages
-5. **Won't (this release):** favourites, back-in-stock emails, discount codes and a tote bag were planned but left out on purpose, so the finished features could be tested properly before the deadline.
-
-### Design
-
-The design is based on my own poster *德國製造 Made in Germany*: a girl in a Hong Kong cha chaan teng, drawn in a 1960s poster style.
-
-**Colours**
-
-| Name | Colour | Used for |
-|---|---|---|
-| Teal | `#14504F` | Navbar, footer, headings, buttons |
-| Cream | `#F2E0C1` | Page background |
-| Red | `#B02F22` | Main buttons, prices, important notes |
-| Jade | `#17614A` | Tile strip, details |
-| Gold | `#E0A84A` | Small highlights |
-
-**Fonts** (Google Fonts)
-
-- **Noto Serif TC** for headings, so Chinese and English look good together
-- **Noto Sans TC** for normal text
-- **Playball** for the word *corner* in the logo
-
-**Hand-drawn signs.** Instead of plain error pages, the shop uses shop signs that I drew, like the signs on an old cha chaan teng wall. For example: 搵唔到 *Page not found* (404), 好忙呀 *So busy* (500), 開心啲 *Be happy* (thank you), 空空如也 *Nothing here yet* (empty bag), 收工啦 *Home time* (logged out).
-
-### Wireframes
-
-Before building, I made low-fidelity wireframes for 16 screens, each for **desktop (1280 px), tablet (768 px) and phone (375 px)**.
-
-| | |
-|---|---|
-| **01 Home**<br>[![Home wireframe](docs/wireframes/wireframe-01-home.png)](docs/wireframes/wireframe-01-home.png) | **02 Shop**<br>[![Shop wireframe](docs/wireframes/wireframe-02-shop.png)](docs/wireframes/wireframe-02-shop.png) |
-| **03 Product (custom portrait)**<br>[![Product (custom portrait) wireframe](docs/wireframes/wireframe-03-product.png)](docs/wireframes/wireframe-03-product.png) | **04 Bag**<br>[![Bag wireframe](docs/wireframes/wireframe-04-bag.png)](docs/wireframes/wireframe-04-bag.png) |
-| **05 Checkout**<br>[![Checkout wireframe](docs/wireframes/wireframe-05-checkout.png)](docs/wireframes/wireframe-05-checkout.png) | **06 Thank you**<br>[![Thank you wireframe](docs/wireframes/wireframe-06-thank-you.png)](docs/wireframes/wireframe-06-thank-you.png) |
-| **07 Payment failed**<br>[![Payment failed wireframe](docs/wireframes/wireframe-07-payment-failed.png)](docs/wireframes/wireframe-07-payment-failed.png) | **08 Log in and register**<br>[![Log in and register wireframe](docs/wireframes/wireframe-08-login-register.png)](docs/wireframes/wireframe-08-login-register.png) |
-| **09 My orders**<br>[![My orders wireframe](docs/wireframes/wireframe-09-my-orders.png)](docs/wireframes/wireframe-09-my-orders.png) | **10 Order detail**<br>[![Order detail wireframe](docs/wireframes/wireframe-10-order-detail.png)](docs/wireframes/wireframe-10-order-detail.png) |
-| **11 My downloads**<br>[![My downloads wireframe](docs/wireframes/wireframe-11-my-downloads.png)](docs/wireframes/wireframe-11-my-downloads.png) | **12 Owner: manage products**<br>[![Owner: manage products wireframe](docs/wireframes/wireframe-12-owner-products.png)](docs/wireframes/wireframe-12-owner-products.png) |
-| **13 Owner: add or edit product**<br>[![Owner: add or edit product wireframe](docs/wireframes/wireframe-13-owner-product-form.png)](docs/wireframes/wireframe-13-owner-product-form.png) | **14 Owner: orders**<br>[![Owner: orders wireframe](docs/wireframes/wireframe-14-owner-orders.png)](docs/wireframes/wireframe-14-owner-orders.png) |
-| **15 Owner: one order**<br>[![Owner: one order wireframe](docs/wireframes/wireframe-15-owner-order.png)](docs/wireframes/wireframe-15-owner-order.png) | **16 Page not found (404)**<br>[![Page not found (404) wireframe](docs/wireframes/wireframe-16-404.png)](docs/wireframes/wireframe-16-404.png) |
-
-Click a wireframe to see it full size.
-
-**What changed after the wireframes**
-
-- The categories changed from *Digital stickers, Prints and gifts, Portraits* to **Portraits, Postcards, Sticker sets and Website art**, to match the products I really made.
-- The **tote bag** and **art prints** were left out (see Won't in the user stories).
-- The **Commission a portrait** button on the home page was removed, because the portrait is one product among the others.
-- The bag address changed from `/cart/` to **`/bag/`**, so it matches the word customers see.
-- The empty and error states got my own hand-drawn **shop signs** instead of plain illustrations.
-- The portrait price became €20 for one person and €10 for each extra person or pet.
-
-### Accessibility
-
-- Every picture has a useful `alt` text (or an empty one if it is only decoration)
-- Headings go in order (h1, h2, h3), checked with W3C and WAVE
-- Colours were checked for contrast: **0 contrast errors** in WAVE
-- A **skip link** lets keyboard users jump straight to the main content
-- Messages use `role="alert"`, and the Pay button tells screen readers when it is busy (`role="status"`)
-- Chinese text is marked with `lang="zh-Hant-HK"`
-- All pages work on phones, tablets and desktops (Bootstrap grid)
+1. Ring the bell on the order ticket to get a customer.
+2. Each item on the ticket has a button. It takes you to the right counter.
+3. Make the food step by step, then pack it: paper bowl, stick or plastic bag.
+4. When everything is on the serving counter, tap **上菜收錢 Serve** to get coins.
+5. Spend coins in the **舖頭 Shop menu** on new products, decorations and regulars.
 
 ---
 
 ## Features
 
-### Home page
+- **Hand games like Cooking Mama:** drag the food into the pot, tilt the painted hot water pot, jug or ladle to pour,
+  stir in circles with the painted spoon or ladle, swipe to cut, roll and put on a lid, tap with the painted hand. The painted pictures fade smoothly with your hand.
+  Cosy rules: no timer, no score, no stars and no fail. The Next button still works (keyboard, screen readers).
+- **Counter screens in Cherry's own design:** the 車記小食店 logo under a red and cream awning, labelled Back and Reset
+  buttons, step dots on one line, a "do it 3 times" picture row, a green "ready!" banner with the painted tick,
+  and the recipe line at the bottom. The order ticket has a clipped number tag, a "Ready to serve" bell
+  and a steel serving tray. Each order line shows the Chinese name in bold with the English under it.
+- **Sweets and drinks counters:** the painted candy jars and drinks fridge are the menu. Tap a jar or a bottle,
+  and it goes into a short order tray row (for example 2/9). Tap it in the tray to put it back.
+- **Mystery drink:** you are free to put in the wrong things. A wrong mix turns into a rainbow mystery drink:
+  the customer says something funny, you lose 5 coins for the wasted drink, and you make it again.
+- **Realistic cooking pictures:** every counter follows a painted animation, one picture per real step.
+  The drinks are made in the Black & White cup: the tea leaves or coffee are ready on the picture, you drag them
+  into the tea sock, pour hot water, pull the sock, pour the tea into the cup, add milk or sugar, then stir. Moving your hand moves the picture forward, so you really "cook" it.
+- One shop picture with invisible buttons on top. The counters the order needs glow softly.
+- One order ticket for the whole order: status (等候中 Pending, 製作中 Preparing, 完成 Completed),
+  each item with a "go" button, the serving counter, and the Serve button.
+- Every counter uses the same frame: the picture on the left, the step, a hint and one "Next" button on the right.
+- Step-by-step processes with animations:
+  - **Milk tea:** tea leaves into the sock, hot water, pull the sock 3 times, pour into the cup, milk and sugar, stir
+  - **Coffee:** coffee into the filter, hot water, pull 2 times, pour, milk or sugar if you like, stir
+  - **Curry fish balls:** fish balls into the pot, pour curry with the ladle, stir 3 times, chilli oil yes or no
+  - **Fish siu mai:** siu mai fly into the bamboo steamer, steam, then soy sauce (default) and chilli oil (extra)
+  - **Rice rolls:** batter, steam, roll, cut 2 times, then any mix of 4 sauces (a painted plate for every mix)
+- When you pick a drink, the right tea leaves or coffee are already on the picture (鴛鴦 gets both)
+- Packing follows real snack-shop rules. Only the packages that fit are shown:
 
-The hero shows my poster with **歡迎光臨 Come on in**. Below it: the four categories with their own covers, a **featured carousel** (the owner chooses which products are featured) and the newest happy reviews.
+  | Food | Package |
+  | --- | --- |
+  | 魚蛋 Fish balls | Paper bowl or bamboo stick (you choose) |
+  | 魚肉燒賣 Fish siu mai | Paper bowl or bamboo stick (you choose) |
+  | 腸粉 Rice rolls | Paper bowl only (picked automatically) |
+  | Bottled drinks | Plastic bag only (picked automatically) |
+  | Sweets | Plastic bag only (picked automatically) |
 
-### Shop and product pages
-
-![Product page](docs/screenshots/feature-product-detail.png)
-
-- Products can be filtered by category
-- Each product page has a large picture, examples (for portraits) and the reviews
-- **Versions:** a postcard can be a digital file or a printed card. The price changes straight away when the customer chooses a version (JavaScript), and the server always works out the real price again.
-
-![Choosing a version](docs/screenshots/feature-product-options.png)
-
-- **Headings in descriptions:** the owner can start a line with `## ` in the description, and it becomes a highlighted heading on the page (for example *## 價錢 Price*). The text is escaped, so no HTML can be added.
-
-### Stock
-
-Digital products are always available, so stock `0` is fine for them. Stock is only counted for **printed postcards** and **portrait slots**. When a printed item is sold out, the shop shows *售罄 Sold out* and it cannot be added to the bag.
-
-### Bag
-
-![Bag](docs/screenshots/feature-bag.png)
-
-- Add, update and remove items, with a green message and a 🛍️ icon each time
-- A digital file can only be added once (you do not need two copies)
-- The total updates straight away when the quantity changes (JavaScript preview)
-- An empty bag shows the 空空如也 *Nothing here yet* sign
-
-![Empty bag](docs/screenshots/feature-empty-bag.png)
-
-In the code, the shopping bag app is called `cart` (a common name in Django shops). On the website, customers always see **bag** (購物袋), also in the web address `/bag/`.
-
-### Checkout and payment
-
-![Checkout](docs/screenshots/feature-checkout.png)
-
-- **Edit my bag** button to go back and change the order
-- **Shipping** is only asked for when the bag has printed items
-
-![Choosing shipping](docs/screenshots/feature-shipping.png)
-
-- Payment with **Stripe Checkout**. Prices are worked out again on the server from the database, so nobody can change a price in the browser.
-- The Pay button shows *去緊付款… Taking you to payment…* and cannot be clicked twice
-- A **Stripe webhook** marks the order as paid, even if the customer closes the page
-
-![Stripe payment](docs/screenshots/feature-stripe.png)
-
-### After paying
-
-- **Success:** a thank-you page with the 開心啲 *Be happy* sign and a confirmation email
-
-![Thank you page](docs/screenshots/feature-thank-you.png)
-
-- **Failed or cancelled:** a friendly page, the bag is kept, and the customer can try again
-- **My orders:** every order with its status and details
-- **My downloads:** files can be downloaded for **30 days**, with a countdown. Only the customer who paid can download them.
-
-![My downloads](docs/screenshots/feature-my-downloads.png)
-
-### Custom portraits
-
-1. The customer chooses a version (digital or printed A4) and how many people or pets. The price is €20 for one, and €10 more for each extra person or pet.
-2. At checkout, they write names and notes and upload 1 to 5 photos.
-3. The thank-you page and My downloads show the **Being drawn** poster with a red note.
-
-![Portrait being drawn](docs/screenshots/feature-portrait-being-drawn.png)
-
-4. The owner uploads the finished portrait. The customer gets an email and can download it for 30 days.
-
-### Reviews
-
-Customers can review a product **only after buying it**, from My downloads or their order page. They can edit or delete their own review. Each customer can review a product once.
-
-### Emails
-
-The shop sends emails from its own Gmail address (moncherie.corner@gmail.com) for: welcome, order confirmed, payment unsuccessful, order shipped and portrait ready.
-
-![Order email](docs/screenshots/feature-email-digital.png)
-
-### Owner pages
-
-The owner (a staff user) can:
-
-- **Add, edit and delete products** on the site (Manage), with validation, not only in the Django admin
-- See all orders, mark printed orders as **shipped** (with a tracking number) and **deliver portraits**
-
-![Admin](docs/screenshots/feature-admin-products.png)
+  Several foods can share one paper bowl. Food is packed first, then the plastic bag.
+  Anything can be taken out again and put back.
+- Clear messages when something is wrong (wrong package, wrong sauce, a bag that still needs drinks)
+- Time of day: the shop changes from day to sunset to night (painted versions of the shop), lights switch on at night
+- Shop day from 07:00 to 19:00, daily goal, day summary, achievements
+- Unlockable products, decorations (light bulbs, coffee and milk tea sign, shop cat)
+  and up to 3 regulars sitting on the stools
+- Progress is saved in the browser
 
 ---
 
-## Data model
+## Design decisions
 
-The database is **PostgreSQL** on Heroku (SQLite on my computer). The bag is stored in the **session**, so it is not a table.
-
-```mermaid
-erDiagram
-    USER ||--o{ ORDER : places
-    USER ||--o{ REVIEW : writes
-    CATEGORY ||--o{ PRODUCT : contains
-    PRODUCT ||--o{ PRODUCT_OPTION : "has versions"
-    PRODUCT ||--o{ PRODUCT_IMAGE : "has examples"
-    PRODUCT ||--o{ REVIEW : receives
-    PRODUCT ||--o{ ORDER_ITEM : "sold as"
-    SHIPPING_METHOD ||--o{ ORDER : "used by"
-    ORDER ||--|{ ORDER_ITEM : contains
-    ORDER ||--o{ REFERENCE_PHOTO : "has (portraits)"
-
-    USER {
-        int id PK
-        string username
-        string email
-        bool is_staff
-    }
-    CATEGORY {
-        int id PK
-        string name
-        string slug
-        text description
-        image image
-    }
-    PRODUCT {
-        int id PK
-        int category_id FK
-        string name
-        string slug
-        text description
-        decimal price
-        string product_type
-        image image
-        file download_file
-        int stock
-        int max_people
-        decimal extra_person_price
-        bool is_featured
-        bool is_active
-        datetime created_at
-    }
-    PRODUCT_OPTION {
-        int id PK
-        int product_id FK
-        string name
-        decimal extra_price
-        bool is_printed
-        int position
-    }
-    PRODUCT_IMAGE {
-        int id PK
-        int product_id FK
-        image image
-        string caption
-        int position
-    }
-    REVIEW {
-        int id PK
-        int product_id FK
-        int user_id FK
-        int rating
-        text comment
-        datetime created_at
-        datetime updated_at
-    }
-    SHIPPING_METHOD {
-        int id PK
-        string name
-        decimal price
-        int delivery_days
-        bool is_active
-    }
-    ORDER {
-        int id PK
-        int user_id FK
-        int shipping_method_id FK
-        string status
-        decimal shipping_cost
-        text shipping_address
-        text notes
-        decimal total
-        string stripe_session_id
-        string tracking_number
-        datetime created_at
-    }
-    ORDER_ITEM {
-        int id PK
-        int order_id FK
-        int product_id FK
-        string product_name
-        string product_type
-        decimal price
-        int quantity
-        string option_name
-        int people
-        bool is_printed
-        file delivered_file
-        datetime delivered_at
-    }
-    REFERENCE_PHOTO {
-        int id PK
-        int order_id FK
-        image image
-        datetime uploaded_at
-    }
-```
-
-### What each model does
-
-| Model | App | What it stores | Important rules |
-|---|---|---|---|
-| **User** | Django | The customer or the owner | `is_staff` = the owner |
-| **Category** | products | A group, for example Postcards | Unique name and slug. If there is no cover, the newest product picture is used |
-| **Product** | products | Something for sale | `product_type` is `digital`, `printed` or `portrait`. `is_active` hides it from the shop without deleting it. The slug is made from the name |
-| **ProductOption** | products | A version, for example *Printed A6 postcard* | `extra_price` is added to the price. `is_printed` means it is posted, so it does **not** unlock the download |
-| **ProductImage** | products | Example pictures for a portrait | Shown on the product page |
-| **Review** | reviews | Stars (1 to 5) and a comment | Only for products the customer bought. One review per product per customer |
-| **ShippingMethod** | checkout | For example *Standard post* | Only used for printed items |
-| **Order** | checkout | One purchase | Status: pending, paid, cancelled, expired or shipped |
-| **OrderItem** | checkout | One line of an order | Keeps the name and price **at the time of buying**, so old orders stay correct if a product changes or is deleted. For portraits, it also holds the finished file |
-| **ReferencePhoto** | checkout | A photo the customer sends for a portrait | Up to 5 per order |
-
-**Custom models I wrote:** Category, Product, ProductOption, ProductImage, Review, ShippingMethod, Order, OrderItem and ReferencePhoto.
-
-**CRUD**
-
-| | Create | Read | Update | Delete |
-|---|---|---|---|---|
-| **Products** (owner) | Manage → Add | Shop, product page | Manage → Edit | Manage → Delete |
-| **Reviews** (customer) | Leave a review | Product page | Edit | Delete |
-| **Bag** (customer) | Add to bag | Bag page | Change quantity | Remove |
-| **Orders** | Checkout | My orders | Owner marks shipped | Admin only |
+| Decision | Why |
+| --- | --- |
+| **No timers.** The clock moves only when you serve (30 minutes per customer). | Cooking games are often stressful. I wanted a calm game you can play slowly, on a phone, anywhere. |
+| **One big shop picture with invisible buttons on top.** | The shop looks like an illustration, not like an app. Positions are in percent, so it scales on every screen. |
+| **One order ticket for the whole order** (first version had a cloud, a mat, a bell and tabs). | Testers said there were "too many boxes" and things overlapped. One ticket shows the customer, the items, the counter and the Serve button in one place. |
+| **Hand games instead of only buttons (Cooking Mama style).** No timer, no score, no fail. (A star score was tried first and taken out: it made a calm game feel like a test.) | Tapping a button felt like filling a form. Doing the action with your hand (pulling tea, stirring curry) is more fun and teaches the real steps. Keeping it cosy fits the calm feeling of the game. The Next button stays for keyboard and screen reader players. |
+| **Mistakes are allowed, but kind.** | Blocking wrong ingredients made the drink counter feel like a form. Letting players mix freely is more fun; a small cost (5 coins) and a funny line make a mistake a moment to laugh at, not a fail screen. |
+| **Realistic step pictures instead of drawings on top.** | The old pictures were one finished scene with covers and flying icons on top. Real step-by-step paintings look calmer and show how the food is really made. The drinks now use the cup, which is how a cha chaan teng makes a single drink. |
+| **Same frame for every counter.** | Players learn the layout once. Picture on the left, step and one "Next" button on the right. |
+| **One "Next" button that does the step.** | Fewer things to look for. The hint always says what to tap. |
+| **Guided drink recipes.** Ingredients a drink does not use are blocked. | In testing I made a "mystery drink" myself and did not know why. The guide teaches the real recipe instead. |
+| **Packing is its own step.** Bowl or stick for food, plastic bag only for sweets and drinks. | This is how real snack shops pack food. It also makes the "wrong packing" mistake easy to explain. |
+| **Mixed bowl.** Fish balls, siu mai and rice rolls can share one bowl. | Real customers ask for this (三拼). |
+| **Take out and put back.** | Players can fix a mistake without starting again. |
+| **Removed piece counts and portion sizes.** | No order ever asked for 3, 5 or 8 pieces, so it was an extra tap that changed nothing. |
+| **Sauces: soy sauce is the default for siu mai, chilli oil is extra.** | This is how siu mai is usually served in Hong Kong. |
+| **A painted picture for every sauce mix** (rice rolls). | I tried drawing sauces with code and layering cut-out sauces. Both looked flat and did not match the pencil style, so every mix uses a painting. |
+| **Day, sunset and night are painted pictures, not colour filters.** | A colour filter made the bright art look grey. Painted versions keep the style and let the lamps glow. |
+| **Decorations are not in the default shop.** | Light bulbs and the coffee sign were taken out of the shop picture so they can be unlocked. |
+| **Green and gold frame, plaques for the numbers.** | Inspired by old Hong Kong shop signs. Plain dark green page on phones, mosaic floor tiles on wide screens. |
+| **No framework.** Plain HTML, CSS and JavaScript modules. | Small, fast, easy to host on GitHub Pages, and good practice for front-end basics. |
 
 ---
 
-## Project structure
+## Bugs and fixes
 
-The project has one Django app for each part of the shop, so each part could be reused.
-
-| App | What it does |
-|---|---|
-| `config` | Settings, main URLs |
-| `home` | Home page, the hero and carousel, the shop sign pages |
-| `accounts` | Register, log in, log out |
-| `products` | Categories, products, versions, owner product pages |
-| `cart` | The bag, kept in the session |
-| `checkout` | Checkout, Stripe, webhook, orders, downloads, owner order pages |
-| `reviews` | Reviews |
-| `notifications` | All emails |
-
-**URLs**
-
-| Address | Page |
-|---|---|
-| `/` | Home |
-| `/products/` and `/products/?category=postcards` | Shop and categories |
-| `/products/<slug>/` | Product page |
-| `/products/manage/` | Owner: products |
-| `/bag/` | Bag |
-| `/checkout/` | Checkout |
-| `/checkout/orders/` and `/checkout/downloads/` | My orders, My downloads |
-| `/checkout/manage/` | Owner: orders |
-| `/reviews/add/<slug>/` | Leave a review |
-| `/accounts/register/`, `/accounts/login/` | Register, log in |
-
----
-
-## Security and permissions
-
-- **Secrets** (the Django secret key, Stripe keys, Cloudinary URL, Gmail app password) are only in a `.env` file on my computer and in the Heroku Config Vars. `.env` is in `.gitignore`, so it is never on GitHub.
-- **DEBUG is off** on Heroku.
-- On Heroku, all pages use **HTTPS**, and cookies are only sent over HTTPS.
-- **Log in and Register** are only for visitors who are not logged in. Logged-in users are sent to the home page.
-- **Owner pages** (Manage products, Manage orders) check `is_staff`. Other users get the 唔好意思 *403* sign page.
-- **Downloads** check that the logged-in user really paid for the file, within 30 days.
-- **Prices** are always worked out on the server. The **Stripe webhook** checks Stripe's signature before it marks an order as paid.
-- Only the owner can use the Django admin.
+| Bug | Cause | Fix |
+| --- | --- | --- |
+| Buttons did not work at the start ("cannot play"). | The JavaScript modules were opened from a file, not a web server. | Added a one-file build for sharing, and the README explains Live Server. |
+| Things overlapped on the shop picture. | Labels, cloud and tips were drawn on top of the art. | Moved all text to the order ticket; the shop picture only has invisible buttons. |
+| A two-food bowl was counted twice. | An `else` was attached to the wrong `if`, so foods went in as a bowl **and** as single dishes. | Fixed the `if/else`; a test bot now checks mixed bowls. |
+| Changing the package reset the "taken out" items. | The package change cleared the whole packing state. | Only the package choice changes now. |
+| Wrong packing (stick instead of bowl) was accepted. | Many orders did not say how to pack, so any package matched. | Every fish ball and siu mai order now asks for a bowl or a stick, and a clear "wrong packing" message shows. |
+| Food could not be put back after taking it out of the package. | Taken-out food had no button to return. | Added a "Waiting to pack" row: tap to put it back. |
+| Sweets and drinks could not go in the same bag. | The sweets counter went straight to packing. | The counter now sends you to the drinks first if the bag needs both, and a bag with missing items cannot be finished. |
+| The packing screen showed packages that did not fit (a stick for rice rolls, a bag for food). | All three packages were always shown. | Only the packages that fit are shown. If only one fits, it is picked automatically and marked "自動 Auto". |
+| The "Next" button covered the last choices on phones. | The sticky button sat over the panel. | Added space at the bottom of the panel. |
+| No sound in Safari. | Safari only allows sound after a tap, and can keep it paused. | The sound now starts again on each tap. It works in Chrome; Safari can still block it, so the README says to use Chrome. |
+| The counter screens were too long on phones and desktop. | The picture, a big tray, a long list of buttons and tips were all stacked. | The picture is the menu now, the tray is one short row, and on desktop the panel scrolls inside the screen. |
+| After an update, the live game still showed the old version. | The browser kept old copies of the JS and CSS files. | `tools/version.py` adds a version number to every file (with an import map for the JS modules), so the browser loads the new files. |
+| The pinned order ticket covered the station. | The ticket was sticky on every view. | It is only pinned on the shop view now. |
+| The bell was below the screen on laptops. | The shop picture was too tall. | The shop scales so the shop and ticket fit one screen. |
+| Phone: the shop was too wide, then navbar text was cut off. | Fixed widths. | The scene fits the screen width; badges are flexible with small labels. |
+| The milk tea counter sign had no name. | It only used an icon. | All 7 counter signs now share one style: picture, Chinese name, English name. |
+| The siu mai board looked locked after unlocking. | The board was painted greyed-out in the art. | Brightened the board in the day, sunset and night pictures. |
+| Rice roll plate showed sesame seeds when they were not picked. | Any 2 sauces showed the "all sauces" plate. | Every one of the 16 sauce mixes now has its own plate. A test checks all 16 in both tap orders. |
+| Coffee used the milk tea pictures and words. | Coffee shared the tea steps. | Coffee has its own steps, button pictures and animation. |
+| Unlockable sign area glowed before the sign was bought. | The tap area was always there. | The tap area only appears after unlocking. |
+| Regulars and the cat looked too small or floating. | Positions came from the old shop picture. | Measured the stools and floor in the new picture; regulars sit on the stools and the cat sits on the floor with a shadow. |
+| The day went too fast. | Each customer moved the clock 1 hour (12 a day). | Now 30 minutes (24 a day). |
+| Fish balls and siu mai showed covers and flying icons on top of the art. | The art showed the finished food, so layers had to hide it. | Replaced with one painted picture for each step; the layers are gone. |
+| The drinks went into a pot, then a saucer step, then the cup. | The first animation was made with a pot. | Rebuilt the drink counter around the cup animations: 5 steps, no saucer step. |
+| The game did not start on iPhone. | The one-file version was 15 MB, mostly pictures. | The build now makes the pictures smaller for the one file (6.6 MB). |
+| The hand games felt jumpy. | The picture jumped from one frame to the next, and the step played the animation again after the game. | Two pictures now fade into each other while you move, and the step runs at once after the game. |
+| Lock icons were painted into new scene pictures. | The pictures were made from game screenshots. | A script puts the clean locked items back and recolours them to the light. |
 
 ---
 
 ## Testing
 
-### Automated tests (TDD)
+**Automated play test (Playwright).** A test bot plays full shop days:
+every order type, packing, the day summary and the next day.
+It runs on desktop (1440 × 900, 1280 × 720) and phone (390 × 844) and checks there are no errors in the console.
 
-The project has **199 automated tests** (Django `TestCase`). I followed **test-driven development**: for most features, I first wrote the test and committed it (the test fails), then wrote the code that makes it pass. You can see this in the git history, with commits that start with *Test:*.
+**Hand game test.** A second bot plays every hand game with real mouse moves (drag, pull, stir, hold, tap, cut, swipe) on desktop and phone sizes, and serves the order.
 
-```
-python3 manage.py test
-```
+**Feature checks**
 
-![Django tests](docs/screenshots/django-tests.png)
+- Every rice roll sauce mix (16 mixes, in both tap orders) shows the right plate
+- Wrong packing and wrong sauce show a message and keep the Serve button locked
+- Take out and put back while packing
+- Sweets and drinks in one bag
+- Coffee process from start to finish
+- Day, sunset and night pictures, with and without the light bulbs
+- Unlocking products, decorations and regulars; the sign area only works after unlocking
 
-The red text in the test output (for example *Not Found* or *Permission denied*) is expected: many tests check that wrong requests are blocked. The final **OK** means every test passed.
-
-### Python: PEP8 (flake8)
-
-All Python code is checked with **flake8**. The settings are in `.flake8` (lines up to 119 characters, migrations not checked).
-
-```
-python3 -m flake8
-```
-
-No output means no problems.
-
-![flake8](docs/screenshots/flake8.png)
-
-### HTML: W3C validator
-
-Every page was checked with the [W3C Nu HTML Checker](https://validator.w3.org/nu/). Public pages were checked by address. Pages that need a login were checked by copying the page source (*text input*).
-
-| Page | Result | Screenshot |
-|---|---|---|
-| Home | ✅ No errors or warnings | [view](docs/screenshots/w3c-home.png) |
-| All products | ✅ | [view](docs/screenshots/w3c-products.png) |
-| Category | ✅ | [view](docs/screenshots/w3c-category.png) |
-| Product page | ✅ | [view](docs/screenshots/w3c-product-detail.png) |
-| Portrait page | ✅ | [view](docs/screenshots/w3c-product-portrait.png) |
-| 404 page | ✅ | [view](docs/screenshots/w3c-404.png) |
-| Log in | ✅ | [view](docs/screenshots/w3c-login.png) |
-| Register | ✅ | [view](docs/screenshots/w3c-register.png) |
-| Logged out | ✅ | [view](docs/screenshots/w3c-logged-out.png) |
-| Bag | ✅ | [view](docs/screenshots/w3c-cart.png) |
-| Checkout | ✅ | [view](docs/screenshots/w3c-checkout.png) |
-| Thank you | ✅ | [view](docs/screenshots/w3c-thank-you.png) |
-| My orders | ✅ | [view](docs/screenshots/w3c-my-orders.png) |
-| My downloads | ✅ | [view](docs/screenshots/w3c-my-downloads.png) |
-
-The first check found a heading error on the shop pages ([before](docs/screenshots/w3c-before-heading-error.png)) and a warning on the reviews ([before](docs/screenshots/w3c-before-review-warning.png)). Both are fixed (see [Bugs fixed](#bugs-fixed)).
-
-The email templates use inline styles, as email apps need. They are not part of the website validation.
-
-### CSS: W3C Jigsaw
-
-`static/css/style.css`: **No errors found.**
-
-![Jigsaw](docs/screenshots/jigsaw-css.png)
-
-### JavaScript: JSHint
-
-All four JavaScript files were checked with [JSHint](https://jshint.com/), with `/* jshint esversion: 11 */`.
-
-| File | What it does | Result | Screenshot |
-|---|---|---|---|
-| `carousel.js` | Featured carousel buttons | ✅ No warnings | [view](docs/screenshots/jshint-carousel.png) |
-| `cart.js` | Bag total preview | ✅ No warnings (1 fixed) | [view](docs/screenshots/jshint-cart.png) |
-| `checkout.js` | Pay button "please wait" | ✅ No warnings | [view](docs/screenshots/jshint-checkout.png) |
-| `product.js` | Price preview, example pictures | ✅ No warnings | [view](docs/screenshots/jshint-product.png) |
-
-### Lighthouse
-
-Tested with Lighthouse (via [PageSpeed Insights](https://pagespeed.web.dev/)) on the live site.
-
-| Page | Device | Performance | Accessibility | Best Practices | SEO |
-|---|---|---|---|---|---|
-| Home | Mobile | 72 | 100 | 100 | 100 |
-| Home | Desktop | 91 | 100 | 100 | 100 |
-| All products | Mobile | 72 | 100 | 100 | 100 |
-| All products | Desktop | 92 | 100 | 100 | 100 |
-| Portraits category | Mobile | 73 | 100 | 100 | 100 |
-| Portraits category | Desktop | 95 | 100 | 100 | 100 |
-
-![Lighthouse home desktop](docs/screenshots/lighthouse-home-desktop.png)
-
-**What I improved:** the first test showed that pictures were too big ([before](docs/screenshots/lighthouse-before-insights-mobile.png)). Now Cloudinary sends product pictures smaller and in a modern format (`f_auto,q_auto,w_…`), the hero poster has a smaller version for phones, and the icon script loads after the page. This cut the pictures on the home page from about **4,150 KiB to 630 KiB** ([after](docs/screenshots/lighthouse-after-insights-mobile.png)), and desktop performance went from 85 to 91.
-
-Mobile performance is still about 72, because Bootstrap and the Google Fonts file (the Chinese fonts are large) must load before the page is shown. Pages behind a login (bag, checkout, My orders) cannot be tested with PageSpeed, but they use the same base template.
-
-### Accessibility: WAVE
-
-| Page | Errors | Contrast errors | AIM score | Screenshot |
-|---|---|---|---|---|
-| Home | 0 | 0 | 9.8 / 10 | [view](docs/screenshots/wave-home.png) |
-| All products | 0 | 0 | 9.7 / 10 | [view](docs/screenshots/wave-products.png) |
-
-The alerts are a long alt text for the hero drawing (kept on purpose, to describe the picture for screen readers) and "redundant links" (the product picture and the product name both link to the product page, which is normal for shop cards).
-
-### Manual testing
-
-I tested each user story by hand on the live site.
-
-| User story | What I did | Expected | Result |
-|---|---|---|---|
-| US-01 Register | Registered a new account | Account made, welcome message and email | ✅ |
-| US-02 Log in and out | Logged in, then out | Navbar changes, 收工啦 sign after log out | ✅ |
-| US-03 Anonymous-only pages | Opened `/accounts/login/` while logged in | Sent to the home page | ✅ |
-| US-04 Browse by category | Clicked each category | Only that category's products | ✅ |
-| US-05 Product page | Opened a product | Picture, price, description, reviews | ✅ |
-| US-07 Add to bag | Added a sticker set | Green message with bag icon, bag count goes up | ✅ |
-| US-07 Digital once only | Added the same sticker set again | "Already in your bag", count stays the same | ✅ |
-| US-08 Update and remove | Changed a postcard quantity, then removed it | Total updates, item removed, empty bag sign | ✅ |
-| US-10 Pay with Stripe | Paid with `4242 4242 4242 4242` | Stripe page, then thank-you page | ✅ |
-| US-10 No double click | Clicked Pay twice quickly | Button disabled after the first click | ✅ |
-| US-12 Failed payment | Pressed back on the Stripe page | Friendly page, bag kept | ✅ |
-| US-13 Webhook | Paid and closed the page at once | Order still marked as paid | ✅ |
-| US-14 My orders | Opened My orders | All my orders with status | ✅ |
-| US-15 My downloads | Downloaded a ZIP | File downloads, countdown shown | ✅ |
-| US-15 Protected download | Opened someone else's download link | 404 page | ✅ |
-| US-16 Review | Reviewed a product I bought | Review shows on the product page | ✅ |
-| US-16 No review without buying | Opened the review page for a product I did not buy | Error message, no form | ✅ |
-| US-17 Edit and delete review | Edited, then deleted my review | Changes show straight away | ✅ |
-| US-18 to US-20 Owner products | Added, edited and deleted a product | Shop updates straight away | ✅ |
-| US-21 Owner only | Opened `/products/manage/` as a customer | 403 sign page | ✅ |
-| US-22 Portrait versions | Chose printed, 3 people | Price €40 + printed price | ✅ |
-| US-23 Names and photos | Sent notes and 2 photos | Owner sees them on the order | ✅ |
-| US-24 Deliver portrait | Owner uploaded the finished portrait | Email sent, customer can download | ✅ |
-| US-35 Shipping | Bought a printed postcard | Shipping method asked, shipping added | ✅ |
-| US-36 Owner ships | Owner marked the order as shipped | Shipped email with tracking number | ✅ |
-| US-26 Friendly errors | Opened `/abc123/` | 搵唔到 404 sign page | ✅ |
-| US-28 Responsive | Checked all pages at phone, tablet and desktop width | Nothing cut off, menu becomes a button on phones | ✅ |
+**Manual testing** on desktop browsers and phones by me and friends.
 
 ---
 
-## Bugs fixed
+## Tech
 
-| Bug | Cause | Fix |
-|---|---|---|
-| ZIP downloads showed the 好忙呀 error page on Heroku. Pictures worked. | Cloudinary blocks ZIP and PDF delivery on free accounts by default | Turned on *Allow delivery of PDF and ZIP files* in Cloudinary's security settings |
-| Customers who bought a **printed** postcard could also download the file | The download check looked only at the product type, not the version | Added `is_printed=False` to the download checks, with tests |
-| W3C: *h3 follows h1* on the shop pages | Product cards use h3, but the page had no h2 | Added a hidden h2 *商品 Products* before the cards |
-| W3C: *Article lacks heading* on reviews | Each review was an `<article>` without a heading | The reviewer's name is now the heading |
-| JSHint: *Misleading line break before ?* in `cart.js` | A short `? :` written over three lines | Rewrote it as a normal `if / else` |
-| The hero picture was broken on Heroku | The new `.webp` file was not added to git | Added the missing files to `static/images` |
-| Info messages were Bootstrap blue | Bootstrap's default `alert-info` colour | Info and success messages now use the shop's green |
-| The *Being drawn* poster grew out of its card | The `<picture>` wrapper did not fill the box | Added CSS so the picture fits the card |
-| Portrait-only orders showed a *My downloads* button | The button checked for any digital item | It now only shows when a file can be downloaded now |
-| The 403 page did not show its sign | `{% load static %}` was missing in the template | Added it, with a test |
-| Pictures made the mobile site slow | Full-size 1600 × 2000 pictures were sent to small cards | Cloudinary now sends smaller pictures |
+- HTML5, CSS3 and plain JavaScript (ES modules), no framework
+- Game data in JSON files (`assets/data`)
+- Progress is saved in the browser with localStorage
+- Sound effects and soft background music made with the Web Audio API (no sound files)
+- Positions on the shop picture are in percent, so it scales on every screen
+- Python scripts (in `tools/`) to cut out drawings and prepare scene pictures
 
 ---
 
-## Deployment
+## Files
 
-### Settings in one file
-
-There is only one settings file, `config/settings.py`. It works on my computer and on Heroku, because it reads everything secret or different from **environment variables**:
-
-- On my computer, they come from a `.env` file (not in git)
-- On Heroku, they come from the **Config Vars**
-
-The database is set in one place: `DATABASE_URL` (Postgres on Heroku). If it is missing, a local SQLite file is used.
-
-### Environment variables
-
-| Name | What it is |
-|---|---|
-| `SECRET_KEY` | Django secret key |
-| `DEBUG` | `True` only on my computer. Not set on Heroku, so it is off |
-| `ALLOWED_HOSTS` | The Heroku address |
-| `CSRF_TRUSTED_ORIGINS` | The Heroku address with `https://` |
-| `SITE_URL` | The live address, used for links in emails |
-| `DATABASE_URL` | Postgres database (added by Heroku) |
-| `CLOUDINARY_URL` | Cloudinary account, for product pictures and downloads |
-| `STRIPE_SECRET_KEY` | Stripe test secret key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
-| `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Gmail SMTP (with a Gmail app password) |
-| `DEFAULT_FROM_EMAIL` | The sender name and address for emails |
-
-### Run it on your computer
-
-1. Clone the repository and open the folder:
-   ```
-   git clone https://github.com/MonicaFeis/moncherie-corner.git
-   cd moncherie-corner
-   ```
-2. Make a virtual environment and install the packages:
-   ```
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -r requirements.txt
-   ```
-3. Make a `.env` file in the main folder:
-   ```
-   SECRET_KEY=any-long-random-text
-   DEBUG=True
-   STRIPE_SECRET_KEY=sk_test_...
-   STRIPE_WEBHOOK_SECRET=whsec_...
-   ```
-   Without email settings, emails are printed in the terminal.
-4. Make the database and an owner account:
-   ```
-   python3 manage.py migrate
-   python3 manage.py createsuperuser
-   ```
-5. Start the site:
-   ```
-   python3 manage.py runserver
-   ```
-6. To test the Stripe webhook on your computer, use the Stripe CLI:
-   ```
-   stripe listen --forward-to localhost:8000/checkout/webhook/
-   ```
-
-### Deploy to Heroku
-
-1. **Create the app** on [Heroku](https://www.heroku.com/): *New → Create new app*.
-2. **Add a database:** *Resources → Add-ons → Heroku Postgres*. This adds `DATABASE_URL` automatically.
-3. **Cloudinary:** make a free account at [cloudinary.com](https://cloudinary.com/) and copy the *API environment variable* (`CLOUDINARY_URL`). In *Settings → Security*, tick **Allow delivery of PDF and ZIP files**, or downloads will not work.
-4. **Stripe:** in the Stripe dashboard (test mode), copy the **secret key**. Under *Developers → Webhooks*, add the endpoint `https://<your-app>.herokuapp.com/checkout/webhook/` with the events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed` and `checkout.session.expired`, and copy the **signing secret**.
-5. **Gmail:** turn on 2-step verification and make an **app password** for the shop's Gmail address.
-6. **Config Vars:** in *Settings → Reveal Config Vars*, add all the variables from the table above. Do not add `DEBUG`.
-7. **Connect GitHub:** in *Deploy*, choose GitHub, find `moncherie-corner` and click **Deploy Branch** (or turn on automatic deploys).
-8. Heroku installs `requirements.txt`, runs `collectstatic` for the CSS, JavaScript and pictures (served by **WhiteNoise**), and the `Procfile` runs `migrate` before starting **gunicorn**:
-   ```
-   release: python manage.py migrate --noinput
-   web: gunicorn config.wsgi
-   ```
-9. **Make the owner account** on Heroku: *More → Run console*, then `python manage.py createsuperuser`.
-10. Log in to `/admin/`, add the categories, shipping methods and products.
-
-Static files are served by WhiteNoise, and uploaded files (product pictures and downloads) are stored on Cloudinary, because Heroku deletes uploaded files every time the app restarts. AWS S3 is not needed.
-
-**Checking the deployed version:** after each deploy, I clicked through the live site (shop, bag, checkout with the test card, downloads, owner pages) and checked that it works the same as on my computer.
-
-Payments use Stripe in test mode (a sandbox), so no real money is taken. A real shop would need a registered business and a fully activated Stripe account.
+```
+index.html                  the page
+assets/css/style.css        all the styles
+assets/data/products.json   products, prices and unlock costs
+assets/data/orders.json     what customers order (Cantonese and English)
+assets/data/shop.json       buttons on the shop picture, decorations, regulars, levels
+assets/images/              all pictures
+assets/js/main.js           starts the game and connects everything
+assets/js/game.js           shared game object
+assets/js/state.js          save and load
+assets/js/catalog.js        product names, pictures, and checking if an item is right
+assets/js/orders.js         new orders, checking and serving
+assets/js/scene.js          shop picture, order ticket, decorations, regulars
+assets/js/panels.js         Shop menu: products, decorations and regulars, progress
+assets/js/messages.js       short messages in Cantonese and English
+assets/js/progress.js       shop day, clock, daily goal and achievements
+assets/js/overlay.js        opening card and day summary
+assets/js/sound.js          sound effects and background music
+assets/js/helpers.js        small shared helpers
+assets/js/stations/gestures.js  the hand games (drag, pull, stir, hold, tap, cut, swipe)
+assets/js/stations/         one file for each counter: tea, fishball, siumai, riceroll, candy, drinks, bag (packing)
+                            closeup.js = the shared counter frame, shelf.js = shared code for candy and drinks
+tools/bundle.py             builds a one-file version of the game (for sharing)
+tools/version.py            adds version numbers to the CSS and JS files, so players get the new files
+tools/cutout.py             cuts a drawing out of its paper background
+tools/time_scene.py         lines up a day / sunset / night picture and removes painted lock icons
+```
 
 ---
 
-## Technologies
+## Browsers and sound
 
-- **Languages:** Python 3.14, HTML, CSS, JavaScript
-- **Framework:** Django 6.1
-- **Database:** PostgreSQL (Heroku), SQLite (local)
-- **Front end:** Bootstrap 5.3, Font Awesome icons, Google Fonts
-- **Payments:** Stripe Checkout and webhooks
-- **Files:** Cloudinary (uploads), WhiteNoise (static files)
-- **Hosting:** Heroku, with gunicorn
-- **Email:** Gmail SMTP
-- **Tools:** Git and GitHub, VS Code, flake8, Procreate (drawings)
-- **Testing tools:** Django test framework, W3C HTML and CSS validators, JSHint, Lighthouse, WAVE
+| Browser | Game | Sound and music |
+| --- | --- | --- |
+| Google Chrome (Mac, Windows, Android) | ✓ | ✓ Works (tested) |
+| Microsoft Edge | ✓ | ✓ Should work (Edge is built like Chrome) |
+| Firefox | ✓ | Should work |
+| Safari on Mac | ✓ | May be silent |
+| Safari on iPhone and iPad | ✓ | May be silent |
+
+**How the sound works:** there are no sound files. The bell, pops, pouring, coins and the soft
+background music are all made in code with the Web Audio API.
+
+**Why there may be no sound:** browsers do not allow a page to play sound until the player taps or clicks.
+So the music starts after your first tap. Safari is the strictest browser: it can keep the sound
+paused even after a tap. I added code that starts the sound again on every tap, but Safari can still block it.
+
+**If there is no sound:**
+
+1. Tap or click anywhere in the game once, then wait 2 seconds.
+2. Check that the ♪ button (top right) is on.
+3. In Safari on Mac: Safari → Settings → Websites → Auto-Play → set this site to "Allow All Auto-Play".
+4. On iPhone: turn the ring switch off silent and turn the volume up.
+5. Or play in Google Chrome.
+
+---
+
+## Run it locally
+
+The game loads its JSON data and JS modules, so it needs a small web server
+(double-clicking `index.html` will not work).
+
+- In VS Code: install the **Live Server** extension, right-click `index.html`, choose "Open with Live Server".
+- Or in a terminal, in this folder: `python3 -m http.server` and open http://localhost:8000
+
+---
+
+## Deploy on GitHub Pages
+
+1. Push the repo to GitHub (or upload the files on github.com).
+2. Go to **Settings → Pages**, choose "Deploy from a branch", branch `main`, folder `/ (root)`.
+3. After a minute the game is live at `https://<your-username>.github.io/<repo-name>/`.
+
+**Before each update, run:**
+
+```
+python3 tools/version.py
+```
+
+It puts a version number on the CSS and JS files in `index.html` (for example `style.css?v=284966a9`).
+Browsers keep old copies of these files, so without it players can still see the old game after an update.
+The number is made from the file contents, so it only changes when the code changes.
+
+---
+
+## Ideas for later
+
+- More street snacks (egg waffles 雞蛋仔, 碗仔翅)
+- Black coffee picture when no milk is added
+- More than one customer at a time
+- A 1980s wall clock as a decoration
+- An AI helper that writes new customer lines in the shop's style (needs a small backend for the API key)
 
 ---
 
 ## Credits
 
-### Artwork
-
-- **All drawings are my own**: the stickers, postcards, portraits, the hero poster and all the shop signs, drawn in Procreate.
-- The website art products (floor tiles, mosaic tiles, Old Shanghai frames) are **original patterns made with code**, inspired by old Hong Kong and Shanghai design.
-
-### Code and help
-
-- [Django documentation](https://docs.djangoproject.com/), for models, forms, authentication and testing
-- [Stripe documentation](https://docs.stripe.com/), for Checkout and webhooks
-- [Bootstrap 5 documentation](https://getbootstrap.com/), for the grid, navbar and alerts
-- [Cloudinary](https://cloudinary.com/documentation) and [WhiteNoise](https://whitenoise.readthedocs.io/) documentation
-- Code Institute course material, for the structure of a Django e-commerce project and deployment to Heroku
-- **Claude (Anthropic)**, an AI assistant, helped me plan the project, explain errors, suggest code, write tests and check my work against the assessment criteria. I read, tested and committed every change myself.
-
-### Fonts and icons
-
-- [Noto Serif TC, Noto Sans TC and Playball](https://fonts.google.com/) from Google Fonts
-- Icons from [Font Awesome](https://fontawesome.com/)
-
-### Thanks
-
-Thank you to my mentor for the feedback.
+- Game idea, design, art direction and all illustrations: Moncherie (Monica).
+  The illustrations were made by me, from my own sketches, mockups and direction.
+- Code: written with help from Claude (Anthropic), reviewed and tested by me.
+- Fonts: LXGW WenKai TC and Patrick Hand (Google Fonts).
