@@ -1,5 +1,5 @@
 // The candy jars and the drinks fridge work the same way, so they share this code:
-// tap a jar or a bottle → one scoop or one bottle flies into the order tray.
+// tap a jar or a bottle in the picture → one scoop or one bottle flies into the order tray.
 // Tap something in the tray to put it back. Then take the tray to packing.
 import { product, isUnlocked, candyImg, bottleImg, pic } from '../catalog.js';
 import { fly, esc } from '../helpers.js';
@@ -33,19 +33,11 @@ export function shelfStation(cfg) {
       }).join('');
       const picture = `<div class="tv-stage cc-stage">
         <img class="tv-art" src="${pic(cfg.art)}" alt="${esc(cfg.artAlt)}">${spots}</div>`;
-      // the order tray: 9 round places (dashed when empty), filled one by one
-      const slots = Array.from({ length: MAX_TRAY }, (_, k) => {
-        const t = here[k];
-        return t ? `<button class="tray-it${t.type === 'drink' ? ' btl' : ''}" data-act="out:${t.i}" style="background-image:url(${img(t.id)})"
-            aria-label="Put back ${esc(product(t.id).en)}" title="Put back ${esc(product(t.id).en)}"></button>` : '<span class="tray-slot" aria-hidden="true"></span>';
-      }).join('');
-      const tip = cfg.type === 'drink' ? '撳雪櫃入面嘅飲品。Tap a bottle in the fridge.' : '撳糖果樽，一下一羹。Tap a jar: one scoop each tap.';
-      const chips = cfg.ids.map(id => {
-        const p = product(id);
-        const ok = isUnlocked(id);
-        return `<button class="mini${count(id) ? ' on' : ''}${want.includes(id) && !count(id) ? ' need' : ''}" data-act="add:${id}" ${ok ? '' : 'disabled'}>
-          <img src="${pic(`${cfg.chip}${id}.jpg`)}" alt=""><span>${p.zh}<small>${ok ? esc(p.en) : `未解鎖 Locked · ${p.cost}`}</small></span></button>`;
-      }).join('');
+      // the order tray: one short row. It only shows what was picked (tap one to put it back).
+      // The picture is the menu, so there is no second list of buttons under it.
+      const picked = here.map(t => `<button class="tray-it${t.type === 'drink' ? ' btl' : ''}" data-act="out:${t.i}" style="background-image:url(${img(t.id)})"
+            aria-label="Put back ${esc(product(t.id).en)}" title="Put back ${esc(product(t.id).en)}"></button>`).join('');
+      const tip = cfg.type === 'drink' ? '撳雪櫃入面嘅飲品 · Tap a bottle in the fridge' : '撳糖果樽，一下一羹 · Tap a jar, one scoop each tap';
       const step = here.length ? 1 : 0;
       // the same bag can hold sweets AND drinks: if the customer still wants the other kind,
       // the big button goes to the other counter first, then to packing
@@ -60,12 +52,12 @@ export function shelfStation(cfg) {
       return bench({
         sign: cfg.sign, signAlt: cfg.signAlt, signText: cfg.signText, steps: cfg.steps, step, picture,
         want: want.length ? want.map(id => product(id).zh).join('、') : '',
-        hint: step ? '撳盤入面嘅嘢可以放返。Tap anything in the tray to put it back.' : '撳圖入面或者下面嘅選項。Tap the picture or the list below.',
-        controls: `<div class="tray2"><span class="tray2-label"><b>訂單盤</b> Order Tray</span>
-            <div class="tray2-slots" id="ccTray">${slots}</div><span class="tray2-tag">${here.length}/${MAX_TRAY}</span></div>
-          ${here.length ? '' : `<p class="tip-banner">${tip}</p>`}
-          <div class="mini-row">${chips}</div>${otherBtn}`,
-        deco: cfg.type === 'drink' ? '' : 'jars-deco.webp', plaque: true,
+        hint: '',
+        controls: `<div class="tray3"><span class="tray3-label"><b>訂單盤</b>Tray</span>
+            <div class="tray3-items" id="ccTray">${picked || `<span class="tray3-tip">${tip}</span>`}</div>
+            <span class="tray3-n">${here.length}/${MAX_TRAY}</span></div>
+          ${here.length ? '<p class="tray3-help">撳盤入面嘅嘢可以放返 · Tap an item to put it back</p>' : ''}${otherBtn}`,
+        plaque: true,
         next,
         resetAct: 'clear', reset: ['清空', 'Clear tray'], busy: s.adding
       });

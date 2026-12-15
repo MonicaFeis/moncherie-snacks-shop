@@ -1,5 +1,6 @@
 // Packaging & Takeaway (包裝及外賣): the separate packing screen.
-// 1 Choose a package (bag, paper bowl or stick), 2 check what is inside, then finish the takeaway.
+// 1 The package: only the ones that fit are shown, and if only one fits it is picked automatically.
+// 2 Check what is inside, then finish the takeaway.
 // Cooked food waits here ("ready to pack") and goes in a paper bowl or on a stick.
 // Sweets and drinks come from the order tray and go in the plastic bag.
 // The zoomed-in view shows what is inside; tap anything there to take it out again.
@@ -64,6 +65,17 @@ function counts(ctx) {
 }
 
 
+// Which packages fit what is waiting. Each food has its own packaging rules:
+//   fish balls and fish siu mai: paper bowl or bamboo stick (the player chooses)
+//   rice rolls: paper bowl only
+//   bottled drinks and sweets: plastic bag only
+// Food is packed first. The plastic bag is only for drinks and sweets, so it comes after the food.
+function validPkgs(c) {
+  if (c.fishball || c.siumai) return ['bowl', 'stick'];
+  if (c.riceroll) return ['bowl'];
+  return ['bag'];
+}
+
 // What will go into the package, as small pictures for the zoomed-in view.
 function insideList(s, ctx) {
   const pkg = PACKAGES.find(p => p.id === s.pkg);
@@ -90,13 +102,18 @@ export default {
   render(s, ctx) {
     const c = counts(ctx);
     const food = c.fishball + c.siumai + c.riceroll;
-    // start with the package that fits what is waiting: food → paper bowl, sweets and drinks → bag
-    if (!s.pkg) s.pkg = food ? 'bowl' : 'bag';
+    // only the packages that fit what is waiting. If there is just one, it is picked for the player.
+    const valid = validPkgs(c);
+    if (!valid.includes(s.pkg)) s.pkg = valid[0];
+    const auto = valid.length === 1;
     const pkg = PACKAGES.find(p => p.id === s.pkg);
     const inside = insideList(s, ctx);
     const foodsInside = inside.filter(x => x.food).length;
     // things waiting that do not fit this package
-    const other = PACKAGES.filter(p => p.id !== s.pkg).map(p => ({ p, n: p.allows.reduce((a, k) => a + (c[k] || 0), 0) })).find(x => x.n && !x.p.allows.some(k => pkg.allows.includes(k)));
+    // food that waits but does not fit this package (for example rice rolls when the stick is chosen)
+    const leftKinds = Object.keys(c).filter(k => c[k] && !pkg.allows.includes(k));
+    const nextId = leftKinds.length ? validPkgs(Object.fromEntries(leftKinds.map(k => [k, c[k]])))[0] : null;
+    const other = nextId ? { p: PACKAGES.find(p => p.id === nextId) } : null;
     const step = !inside.length ? 0 : 1;
     const zoom = `<div class="pk-zoom${s.pkg === 'bag' ? ' bagview' : ''}${s.tying ? ' tying' : ''}">
       <div class="pk-zoombox">
@@ -112,22 +129,24 @@ export default {
     const stickName = c.siumai && !c.fishball ? { zh: '燒賣串', en: 'Siu mai on a stick', src: pic('stick-siumai.webp') }
       : c.fishball && !c.siumai ? { zh: '魚蛋串', en: 'Fish balls on a stick', src: pic('stick-fishball.webp') }
       : { zh: '竹籤串', en: 'On sticks', src: null };
-    const pkgs = PACKAGES.map(p => {
-      const n = p.allows.reduce((a, k) => a + (c[k] || 0), 0);
+    // show only the packages that fit. When there is no other choice, the one card says it was given automatically.
+    const pkgs = PACKAGES.filter(p => valid.includes(p.id)).map(p => {
       const name = p.id === 'stick' ? stickName : { zh: p.zh, en: p.en, src: null };
-      return choice({ act: `pkg:${p.id}`, img: p.img, src: name.src || undefined, zh: name.zh, en: n ? `${name.en} · ${n}` : name.en, active: s.pkg === p.id, on: n > 0 || s.pkg === p.id });
+      return choice({ act: auto ? 'none' : `pkg:${p.id}`, img: p.img, src: name.src || undefined, zh: name.zh,
+        en: auto ? `${name.en} · 自動 Auto` : name.en, active: s.pkg === p.id, on: true });
     }).join('');
     const qtyHtml = '';  // one portion per package (no quantity choice)
     const nothing = !food && !ctx.tray().items.length;
     // the food waiting to be packed: tap to put it in the package, tap again to take it out.
     // So food you took out can always go back in.
     const ready = ctx.ready();
-    const foodTiles = ITEMS.filter(it => c[it.id] && ['fishball', 'siumai', 'riceroll'].includes(it.id)).map(it => {
+    // only the food that fits this package is shown (rice rolls do not go on a stick)
+    const foodTiles = ITEMS.filter(it => c[it.id] && ['fishball', 'siumai', 'riceroll'].includes(it.id) && pkg.allows.includes(it.id)).map(it => {
       const keys = ready.map((r, i) => (r.kind === it.id ? `ready:${i}` : null)).filter(Boolean);
       const nIn = keys.filter(k => !s.off.includes(k)).length;
       const fits = pkg.allows.includes(it.id);
       return choice({ act: `item:${it.id}`, img: it.img, zh: it.zh,
-        en: !fits ? `Not for the ${pkg.en.toLowerCase()}` : nIn ? '已放入 · In' : '撳放入 · Tap to put in',
+        en: nIn ? '已放入 · In' : '撳放入 · Tap to put in',
         active: fits && nIn > 0, on: fits, n: keys.length });
     }).join('');
     // the bag can hold sweets and drinks together: buttons to fetch more
@@ -137,10 +156,11 @@ export default {
     const foodGroup = foodTiles ? `<div class="wb-group"><p class="wb-label">等緊包裝 · Waiting to pack</p><div class="ch-row">${foodTiles}</div></div>` : '';
     return bench({
       sign: 'sign-pack.jpg', signAlt: '包裝及外賣 Packaging and Takeaway', signText: ['包裝及外賣', 'Packaging & Takeaway'],
-      steps: [['揀包裝', 'Choose a package'], ['完成外賣', 'Check and finish']], step, picture: zoom,
+      steps: auto ? [['放入', 'Put it in'], ['完成外賣', 'Check and finish']] : [['揀包裝', 'Choose a package'], ['完成外賣', 'Check and finish']], step, picture: zoom,
       hint: nothing ? '未有嘢等包裝。先去整嘢食。Nothing to pack yet. Make something first.'
-        : `撳包裝入面嘅嘢可以拎走，喺下面再撳就放返入去。Tap anything inside to take it out. Tap it below to put it back.${other ? `<br>仲有 ${other.n} 樣要用${other.p.zh}。${other.n} more need the ${other.p.en.toLowerCase()}.` : ''}`,
-      controls: `<div class="wb-group"><p class="wb-label">包裝 · Package</p><div class="ch-row">${pkgs}</div></div>${addMore}${foodGroup}${qtyHtml}`,
+        : [!auto ? '揀紙碗定竹籤串。Choose a paper bowl or a stick.' : '',
+          other ? `跟住用${other.p.zh}。Next: the ${other.p.en.toLowerCase()}.` : ''].filter(Boolean).join('<br>'),
+      controls: `<div class="wb-group"><p class="wb-label">包裝 · Package</p><div class="ch-row${auto ? ' one' : ''}">${pkgs}</div></div>${addMore}${foodGroup}${qtyHtml}`,
       next: { act: 'finish', zh: '完成包裝', en: 'Finish packing', on: inside.length > 0, img: s.pkg === 'bag' ? 'pk-bag.jpg' : s.pkg === 'stick' ? 'pk-stick.jpg' : 'pk-bowl.jpg',
         // the hand game (one tap is enough): tie the bag, put the lid on the bowl, or wrap the stick in paper
         game: { type: 'tap', taps: 1, at: s.pkg === 'bowl' ? [76, 62] : [50, 50],
@@ -154,7 +174,12 @@ export default {
     const ready = ctx.ready();
     const tray = ctx.tray();
     if (act === 'back') { ctx.back(); return; }
-    if (act.startsWith('pkg:')) { s.pkg = act.slice(4); s.qty = 1; ctx.sound('pop'); return; }
+    if (act === 'none') return;   // the only package was picked automatically
+    if (act.startsWith('pkg:')) {
+      const id = act.slice(4);
+      if (!validPkgs(counts(ctx)).includes(id)) return;   // a package that does not fit cannot be chosen
+      s.pkg = id; s.qty = 1; ctx.sound('pop'); return;
+    }
     if (act.startsWith('goto:')) { ctx.open(act.slice(5)); return; }
     if (act.startsWith('item:')) {
       // tap an item to put it in, or take all of it out again

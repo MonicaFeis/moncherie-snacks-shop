@@ -12,6 +12,6 @@ export default shelfStation({
   },
   art: 'drink-stage.webp', artAlt: 'A cold drinks fridge with seven glass bottles on ice',
   sign: 'sign-drinks.jpg', signAlt: '樽裝飲品檔 Bottled Drinks Counter', signText: ['樽裝飲品檔', 'Bottled Drinks'], chip: 'dchip-',
-  steps: [['揀飲品', 'Take the drinks'], ['拎去包裝', 'Take them to packing']],
+  steps: [['揀飲品', 'Take the drinks'], ['睇清楚訂單盤', 'Check the tray']],
   wanted: 'wantedDrinks'
 });

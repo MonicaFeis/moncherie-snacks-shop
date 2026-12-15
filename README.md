@@ -86,7 +86,17 @@ This game brings that shop back as a calm, friendly place.
   - **Fish siu mai:** siu mai fly into the bamboo steamer, steam, then soy sauce (default) and chilli oil (extra)
   - **Rice rolls:** batter, steam, roll, cut 2 times, then any mix of 4 sauces (a painted plate for every mix)
 - A drink guide, so players cannot make a "mystery drink" by mistake
-- Packing: paper bowl (several foods can share one bowl), stick, or plastic bag for sweets and drinks.
+- Packing follows real snack-shop rules. Only the packages that fit are shown:
+
+  | Food | Package |
+  | --- | --- |
+  | 魚蛋 Fish balls | Paper bowl or bamboo stick (you choose) |
+  | 魚肉燒賣 Fish siu mai | Paper bowl or bamboo stick (you choose) |
+  | 腸粉 Rice rolls | Paper bowl only (picked automatically) |
+  | Bottled drinks | Plastic bag only (picked automatically) |
+  | Sweets | Plastic bag only (picked automatically) |
+
+  Several foods can share one paper bowl. Food is packed first, then the plastic bag.
   Anything can be taken out again and put back.
 - Clear messages when something is wrong (wrong package, wrong sauce, a bag that still needs drinks)
 - Time of day: the shop changes from day to sunset to night (painted versions of the shop), lights switch on at night
@@ -134,6 +144,7 @@ This game brings that shop back as a calm, friendly place.
 | Wrong packing (stick instead of bowl) was accepted. | Many orders did not say how to pack, so any package matched. | Every fish ball and siu mai order now asks for a bowl or a stick, and a clear "wrong packing" message shows. |
 | Food could not be put back after taking it out of the package. | Taken-out food had no button to return. | Added a "Waiting to pack" row: tap to put it back. |
 | Sweets and drinks could not go in the same bag. | The sweets counter went straight to packing. | The counter now sends you to the drinks first if the bag needs both, and a bag with missing items cannot be finished. |
+| The packing screen showed packages that did not fit (a stick for rice rolls, a bag for food). | All three packages were always shown. | Only the packages that fit are shown. If only one fits, it is picked automatically and marked "自動 Auto". |
 | The "Next" button covered the last choices on phones. | The sticky button sat over the panel. | Added space at the bottom of the panel. |
 | No sound in Safari. | Safari only allows sound after a tap, and can keep it paused. | The sound now starts again on each tap. It works in Chrome; Safari can still block it, so the README says to use Chrome. |
 | The pinned order ticket covered the station. | The ticket was sticky on every view. | It is only pinned on the shop view now. |

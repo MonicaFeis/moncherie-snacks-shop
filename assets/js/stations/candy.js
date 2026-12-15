@@ -12,6 +12,6 @@ export default shelfStation({
   },
   art: 'candy-stage.webp', artAlt: 'Glass candy jars with red lids on a wooden shelf',
   sign: 'sign-candy.jpg', signAlt: '糖果雜貨檔 Candy Counter', signText: ['糖果雜貨檔', 'Candy Counter'], chip: 'chip-',
-  steps: [['揀糖果', 'Scoop the sweets'], ['拎去包裝', 'Take them to packing']],
+  steps: [['揀糖果', 'Scoop the sweets'], ['睇清楚訂單盤', 'Check the tray']],
   wanted: 'wantedCandies'
 });
