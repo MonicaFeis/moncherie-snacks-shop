@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, 'index.html')
 
 # all the files that browsers might keep an old copy of
-files = ['assets/css/style.css']
+files = ['assets/css/style.css', 'favicon.ico']
 for folder, _, names in os.walk(os.path.join(ROOT, 'assets/js')):
     for n in sorted(names):
         if n.endswith('.js'):
@@ -26,6 +26,10 @@ v = h.hexdigest()[:8]
 html = open(INDEX, encoding='utf-8').read()
 html = re.sub(r'href="assets/css/style\.css(\?v=\w+)?"', f'href="assets/css/style.css?v={v}"', html)
 html = re.sub(r'src="assets/js/main\.js(\?v=\w+)?"', f'src="assets/js/main.js?v={v}"', html)
+
+# The tab icons get the version too: Safari keeps old tab icons for a long time.
+for icon in ['assets/images/favicon-32.png', 'favicon.ico', 'assets/images/apple-touch-icon.png']:
+    html = re.sub(r'href="' + re.escape(icon) + r'(\?v=\w+)?"', f'href="{icon}?v={v}"', html)
 
 # An import map: when one JS file imports another, the browser asks for the file with the version on it.
 js = [f for f in files if f.endswith('.js')]
