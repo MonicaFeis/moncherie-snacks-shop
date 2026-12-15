@@ -31,8 +31,16 @@ export function shelfStation(cfg) {
         return `<button class="cc-jar${cfg.type === 'drink' ? ' dk-bottle' : ''}${n ? ' on' : ''}${ok ? '' : ' locked'}${want.includes(id) && !n ? ' need' : ''}"
           data-act="add:${id}" style="${place(cfg.spots[id])}" aria-label="${esc(`${p.zh} ${p.en}`)}${ok ? '' : ' (locked)'}">${n ? `<i>${n}</i>` : ''}</button>`;
       }).join('');
+      // name tags on the ice under each bottle (Chinese and a short English name),
+      // because not every bottle shows its name in English. The candy jars have both names painted on.
+      const tags = cfg.tags ? cfg.ids.map(id => {
+        const p = product(id);
+        const r = cfg.spots[id];
+        return `<span class="dk-tag${count(id) ? ' on' : ''}${isUnlocked(id) ? '' : ' locked'}" aria-hidden="true"
+          style="left:${(r[0] - 6) / cfg.stage[0] * 100}%;width:${(r[2] + 12) / cfg.stage[0] * 100}%"><b>${p.zh}</b>${esc(cfg.tags[id] || p.en)}</span>`;
+      }).join('') : '';
       const picture = `<div class="tv-stage cc-stage">
-        <img class="tv-art" src="${pic(cfg.art)}" alt="${esc(cfg.artAlt)}">${spots}</div>`;
+        <img class="tv-art" src="${pic(cfg.art)}" alt="${esc(cfg.artAlt)}">${spots}${tags}</div>`;
       // the order tray: one short row. It only shows what was picked (tap one to put it back).
       // The picture is the menu, so there is no second list of buttons under it.
       const picked = here.map(t => `<button class="tray-it${t.type === 'drink' ? ' btl' : ''}" data-act="out:${t.i}" style="background-image:url(${img(t.id)})"

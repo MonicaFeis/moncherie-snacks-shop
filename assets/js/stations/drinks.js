@@ -13,5 +13,7 @@ export default shelfStation({
   art: 'drink-stage.webp', artAlt: 'A cold drinks fridge with seven glass bottles on ice',
   sign: 'sign-drinks.jpg', signAlt: '樽裝飲品檔 Bottled Drinks Counter', signText: ['樽裝飲品檔', 'Bottled Drinks'], chip: 'dchip-',
   steps: [['揀飲品', 'Take the drinks'], ['睇清楚訂單盤', 'Check the tray']],
-  wanted: 'wantedDrinks'
+  wanted: 'wantedDrinks',
+  // a name tag under each bottle, with a short English name that fits under it
+  tags: { vitasoy: 'Vitasoy', kowloon: 'Kowloon Milk', schweppes: 'Schweppes', sprite: 'Sprite', cola: 'Coca-Cola', fanta: 'Fanta', chrysanthemum: 'Flower Tea' }
 });

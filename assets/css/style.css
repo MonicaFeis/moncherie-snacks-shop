@@ -1758,3 +1758,19 @@ body.bot .wb-next.alt { display: block; }
   border-radius: 10px; padding: 4px 8px; white-space: nowrap;
 }
 .tray3-help { margin: -2px 0 0; font: 12px var(--hand); color: #8a6f4c; text-align: center; }
+
+/* Drinks fridge: a name tag on the ice under each bottle (Chinese + short English) */
+.dk-tag {
+  position: absolute; bottom: 1.5%; z-index: 3; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  font: 11px/1.05 var(--hand); color: #5a4128; padding: 2px 1px 3px;
+  background: rgba(255, 250, 240, .94); border: 1.5px solid #e2cfa6; border-radius: 7px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.25);
+}
+.dk-tag b { font: 700 12px/1.15 var(--zh); color: #3a2a1a; }
+.dk-tag.on { border-color: #4f8a5b; background: #e8f2e6; }
+.dk-tag.locked { opacity: .7; }
+@media (max-width: 600px) {
+  .dk-tag { font-size: 8.5px; border-radius: 5px; padding: 1px 0 2px; }
+  .dk-tag b { font-size: 9.5px; }
+}
